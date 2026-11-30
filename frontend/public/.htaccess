@@ -13,7 +13,7 @@ AcceptPathInfo On
   RewriteBase /
 
   # 1. Normalize trailing slashes on files with extensions (e.g. /llms.txt/ -> /llms.txt, /robots.txt/ -> /robots.txt)
-  RewriteRule ^(llms\.txt|llms-full\.txt|robots\.txt|sitemap\.xml)/+$ https://sarkarijobalerts.com/$1 [R=301,L,NC]
+  RewriteRule ^(llms\.txt|llms-full\.txt|robots\.txt|sitemap\.xml|rss\.xml)/+$ https://sarkarijobalerts.com/$1 [R=301,L,NC]
   RewriteRule ^(.*)\.(txt|xml|json|ico|png|jpg|jpeg|svg|css|js|webp)/+$ https://sarkarijobalerts.com/$1.$2 [R=301,L,NC]
 
   # 2. Redirect /index.html to Root Domain (301 Permanent Redirect for SEO)

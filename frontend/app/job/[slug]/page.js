@@ -104,7 +104,7 @@ export async function generateMetadata({ params }) {
   const finalTitle = `${rawTitle}${brand}`;
 
   let description = cleanText(post.metaDescription || post.shortInfo, 160);
-  if (!description || description.length < 50) {
+  if (!description || description.length < 75) {
     const orgName = cleanText(post.organizationName || post.organization || 'Govt', 30);
     if (post.category === 'Results') {
       description = `Check ${rawTitle} results, cutoff marks, and merit list released by ${orgName}. Direct scorecard download link and verification guide.`;
@@ -178,17 +178,18 @@ export default async function JobDetailPage({ params }) {
   // Filter and sanitize external links - ensure only valid http/https URLs are clickable
   const links = rawLinks
     .map((l) => {
-      let url = l.url;
-      if (!url || typeof url !== 'string' || !url.startsWith('http')) {
-        // If not a valid URL (e.g. "Click Here" or "Link will be activate..."), fall back to post sourceUrl or portal
-        if (post.sourceUrl && post.sourceUrl.startsWith('http')) {
-          url = post.sourceUrl;
-        } else {
-          return null;
-        }
+      if (!l || typeof l.url !== 'string') return null;
+      let url = l.url.trim().split(/\s+/)[0];
+      if (!url || !/^https?:\/\//i.test(url)) {
+        return null;
       }
       if (url.startsWith('http://')) {
         url = url.replace('http://', 'https://');
+      }
+      try {
+        new URL(url);
+      } catch {
+        return null;
       }
       return { ...l, url };
     })

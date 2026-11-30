@@ -101,7 +101,7 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>SarkariJobAlerts - Latest Govt Job Alerts &amp; Notifications</title>
-    <link>${siteUrl}</link>
+    <link>${siteUrl}/</link>
     <description>Realtime automated Sarkari job alerts, admit cards, exam results and government recruitment notifications.</description>
     <language>en-in</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

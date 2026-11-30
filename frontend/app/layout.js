@@ -53,9 +53,6 @@ export const metadata = {
   },
   alternates: {
     canonical: 'https://sarkarijobalerts.com/',
-    types: {
-      'application/rss+xml': 'https://sarkarijobalerts.com/rss.xml',
-    },
   },
   icons: {
     icon: [
@@ -77,6 +74,7 @@ export default function RootLayout({ children }) {
         <link rel="icon" type="image/png" sizes="32x32" href="/icon.png?v=2" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
+        <link rel="alternate" type="application/rss+xml" title="SarkariJobAlerts RSS Feed" href="/rss.xml" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="author" content="Rohit Sharma, SarkariJobAlerts Editorial Team" />
         <script
