@@ -1,2 +1,6 @@
+Set fso = CreateObject("Scripting.FileSystemObject")
+scriptDir = fso.GetParentFolderName(WScript.ScriptFullName)
 Set WshShell = CreateObject("WScript.Shell")
-WshShell.Run "cmd /c ""c:\Users\rohit\OneDrive\Documents\Sarkari News\runFestivalDailyBroadcast.bat""", 0, False
+WshShell.Run "cmd /c """ & scriptDir & "\runFestivalDailyBroadcast.bat""", 0, False
+Set WshShell = Nothing
+Set fso = Nothing

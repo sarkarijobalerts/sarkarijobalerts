@@ -15,7 +15,8 @@ export async function deployToHostinger() {
   }
 
   return new Promise((resolve, reject) => {
-    const mcpProcess = spawn('npx.cmd', ['--package=@hostinger/mcp@latest', 'hostinger-hosting-mcp'], {
+    const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+    const mcpProcess = spawn(npxCmd, ['--package=@hostinger/mcp@latest', 'hostinger-hosting-mcp'], {
       stdio: ['pipe', 'pipe', 'pipe'],
       shell: true,
       env: {

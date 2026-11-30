@@ -238,65 +238,69 @@ async function runManualFullUpdate() {
     console.log(`\n🏗️ Step A: Regenerating sitemap.xml...`);
     buildSitemapFromPosts(existingPosts);
 
-    console.log(`🏗️ Step B: Building Next.js static export for production...`);
-    try {
-      execSync('npm run build', {
-        cwd: path.resolve(__dirname, '../../frontend'),
-        stdio: 'inherit',
-        env: { ...process.env, NODE_ENV: 'production' },
-      });
-      console.log(`✅ Static export generated in frontend/out`);
-    } catch (buildErr) {
-      console.error(`❌ Build error: ${buildErr.message}`);
-      throw new Error(`Build failed. Aborting deployment and broadcasts to prevent 404s.`);
-    }
-
-    console.log(`🚀 Step C: Deploying to Hostinger via Hostinger MCP & clearing cache...`);
-    try {
-      await deployToHostinger();
-      console.log(`✅ Deploy to Hostinger and cache purge completed successfully!`);
-    } catch (deployErr) {
-      console.error(`❌ Hostinger deployment failed: ${deployErr.message}`);
-      throw new Error(`Deployment failed. Aborting broadcasts to prevent 404s.`);
-    }
-
-    console.log(`\n🔍 Step D: Pre-flight verifying live HTTP 200 status for all new posts...`);
-    const verifiedPosts = [];
-
-    for (const post of newScrapedPosts) {
-      const liveUrl = `https://sarkarijobalerts.com/job/${post.slug}/`;
-      const isLive = await verifyUrlLiveWithRetries(liveUrl, 3);
-      if (isLive) {
-        console.log(`   ✅ Live HTTP 200 verified: ${liveUrl}`);
-        verifiedPosts.push(post);
-      } else {
-        console.error(`   ❌ Verification failed (NOT HTTP 200). Skipping broadcast for: ${liveUrl}`);
-      }
-    }
-
-    console.log(`\n📢 Step E: Broadcasting verified live posts (${verifiedPosts.length}/${newScrapedPosts.length}) to Indexing & Social Media...`);
-    const skipTelegram = process.argv.includes('--skip-telegram');
-    const skipFacebook = process.argv.includes('--skip-facebook');
-
-    for (const post of verifiedPosts) {
-      const postUrl = `https://sarkarijobalerts.com/job/${post.slug}/`;
-
-      // Google Indexing API & IndexNow
-      console.log(`   🚀 Pushing to Google Indexing API: ${postUrl}`);
-      await pushUrlToIndex(postUrl, 'URL_UPDATED').catch(err => console.error(`   ❌ [Google Indexing] ${err.message}`));
-      console.log(`   🚀 Pushing to IndexNow API: ${postUrl}`);
-      await pushUrlsToIndexNow(postUrl).catch(err => console.error(`   ❌ [IndexNow] ${err.message}`));
-
-      // Social Media Channels
-      if (!skipTelegram) {
-        await sendTelegramMessage(post).catch(err => console.error(`   ❌ [Telegram] ${err.message}`));
-      }
-      if (!skipFacebook) {
-        await sendFacebookPost(post).catch(err => console.error(`   ❌ [Facebook] ${err.message}`));
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      console.log(`ℹ️ Running inside GitHub Actions: skipping local build & Hostinger MCP deploy (handled by subsequent workflow steps).`);
+    } else {
+      console.log(`🏗️ Step B: Building Next.js static export for production...`);
+      try {
+        execSync('npm run build', {
+          cwd: path.resolve(__dirname, '../../frontend'),
+          stdio: 'inherit',
+          env: { ...process.env, NODE_ENV: 'production' },
+        });
+        console.log(`✅ Static export generated in frontend/out`);
+      } catch (buildErr) {
+        console.error(`❌ Build error: ${buildErr.message}`);
+        throw new Error(`Build failed. Aborting deployment and broadcasts to prevent 404s.`);
       }
 
-      // Small delay between broadcasts to avoid rate limits
-      await new Promise(r => setTimeout(r, 1500));
+      console.log(`🚀 Step C: Deploying to Hostinger via Hostinger MCP & clearing cache...`);
+      try {
+        await deployToHostinger();
+        console.log(`✅ Deploy to Hostinger and cache purge completed successfully!`);
+      } catch (deployErr) {
+        console.error(`❌ Hostinger deployment failed: ${deployErr.message}`);
+        throw new Error(`Deployment failed. Aborting broadcasts to prevent 404s.`);
+      }
+
+      console.log(`\n🔍 Step D: Pre-flight verifying live HTTP 200 status for all new posts...`);
+      const verifiedPosts = [];
+
+      for (const post of newScrapedPosts) {
+        const liveUrl = `https://sarkarijobalerts.com/job/${post.slug}/`;
+        const isLive = await verifyUrlLiveWithRetries(liveUrl, 3);
+        if (isLive) {
+          console.log(`   ✅ Live HTTP 200 verified: ${liveUrl}`);
+          verifiedPosts.push(post);
+        } else {
+          console.error(`   ❌ Verification failed (NOT HTTP 200). Skipping broadcast for: ${liveUrl}`);
+        }
+      }
+
+      console.log(`\n📢 Step E: Broadcasting verified live posts (${verifiedPosts.length}/${newScrapedPosts.length}) to Indexing & Social Media...`);
+      const skipTelegram = process.argv.includes('--skip-telegram');
+      const skipFacebook = process.argv.includes('--skip-facebook');
+
+      for (const post of verifiedPosts) {
+        const postUrl = `https://sarkarijobalerts.com/job/${post.slug}/`;
+
+        // Google Indexing API & IndexNow
+        console.log(`   🚀 Pushing to Google Indexing API: ${postUrl}`);
+        await pushUrlToIndex(postUrl, 'URL_UPDATED').catch(err => console.error(`   ❌ [Google Indexing] ${err.message}`));
+        console.log(`   🚀 Pushing to IndexNow API: ${postUrl}`);
+        await pushUrlsToIndexNow(postUrl).catch(err => console.error(`   ❌ [IndexNow] ${err.message}`));
+
+        // Social Media Channels
+        if (!skipTelegram) {
+          await sendTelegramMessage(post).catch(err => console.error(`   ❌ [Telegram] ${err.message}`));
+        }
+        if (!skipFacebook) {
+          await sendFacebookPost(post).catch(err => console.error(`   ❌ [Facebook] ${err.message}`));
+        }
+
+        // Small delay between broadcasts to avoid rate limits
+        await new Promise(r => setTimeout(r, 1500));
+      }
     }
   }
 

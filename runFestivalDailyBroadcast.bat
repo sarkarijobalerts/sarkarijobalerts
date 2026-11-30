@@ -1,7 +1,8 @@
 @echo off
 setlocal enabledelayedexpansion
 
-set "ROOT_DIR=c:\Users\rohit\OneDrive\Documents\Sarkari News"
+set "ROOT_DIR=%~dp0"
+if "%ROOT_DIR:~-1%"=="\" set "ROOT_DIR=%ROOT_DIR:~0,-1%"
 set "LOG_DIR=%ROOT_DIR%\logs"
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
 

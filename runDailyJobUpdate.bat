@@ -2,7 +2,8 @@
 setlocal enabledelayedexpansion
 
 set "NODE_ENV=production"
-set "ROOT_DIR=c:\Users\rohit\OneDrive\Documents\Sarkari News"
+set "ROOT_DIR=%~dp0"
+if "%ROOT_DIR:~-1%"=="\" set "ROOT_DIR=%ROOT_DIR:~0,-1%"
 set "LOG_DIR=%ROOT_DIR%\logs"
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
 
@@ -14,7 +15,7 @@ echo ============================================================ >> "%LOG_FILE%
 
 echo [0/2] Syncing latest updates from GitHub... >> "%LOG_FILE%" 2>&1
 cd /d "%ROOT_DIR%"
-call git pull origin main >> "%LOG_FILE%" 2>&1
+call git pull --rebase --autostash origin main >> "%LOG_FILE%" 2>&1
 
 echo [1/2] Executing Full Lifecycle: Scrape, AI Format, Build, Hostinger Deploy, Pre-flight Verify, and Social Broadcast... >> "%LOG_FILE%" 2>&1
 cd /d "%ROOT_DIR%\backend"
@@ -24,10 +25,11 @@ if %errorlevel% neq 0 (
     exit /b %errorlevel%
 )
 
-echo [2/2] Syncing updated datasets & sitemap to GitHub repository... >> "%LOG_FILE%" 2>&1
+echo [2/2] Syncing updated datasets and sitemap to GitHub repository... >> "%LOG_FILE%" 2>&1
 cd /d "%ROOT_DIR%"
 call git add frontend/lib/seedPosts.json frontend/public/sitemap.xml >> "%LOG_FILE%" 2>&1
 call git commit -m "Auto-update job posts (local sync) [skip ci]" >> "%LOG_FILE%" 2>&1
+call git pull --rebase --autostash origin main >> "%LOG_FILE%" 2>&1
 call git push origin main >> "%LOG_FILE%" 2>&1
 
 echo ============================================================ >> "%LOG_FILE%" 2>&1
