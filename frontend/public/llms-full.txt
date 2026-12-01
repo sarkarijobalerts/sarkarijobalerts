@@ -1,12 +1,12 @@
 # SarkariJobAlerts.com - Complete Directory & Knowledge Base for AI Search Engines
 
-> SarkariJobAlerts.com is India's leading automated government job notification portal, tracking over 200+ central and state recruitment boards 24/7 to provide instant, verified updates on Latest Govt Jobs (Sarkari Naukri), Admit Cards, Exam Results, Answer Keys, and Syllabus.
+> SarkariJobAlerts.com is an independent government job notification portal that collects official notices from central and state recruitment boards and verifies key dates, eligibility, and official links before publishing.
 
 ## Overview & Mission
 
-SarkariJobAlerts.com is an independent news and educational portal designed to simplify the public sector career exploration process across India. Every day, tens of thousands of government job seekers search for authoritative information on upcoming competitive exams, application deadlines, eligibility criteria, and hall tickets. 
+SarkariJobAlerts.com is an independent educational portal designed to simplify finding official government recruitment notifications, exam deadlines, eligibility criteria, and hall tickets.
 
-Our automated monitoring system fetches real-time updates directly from primary government sources every 30 minutes, normalizes unstructured recruitment notices into clean, structured data, and attaches verified official application and PDF links.
+We collect updates directly from primary government websites, format official dates, fees, and eligibility into structured tables, and attach verified official application and PDF links.
 
 ## Core Recruitment Portals
 

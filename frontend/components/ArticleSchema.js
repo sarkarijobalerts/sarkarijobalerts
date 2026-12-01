@@ -1,27 +1,18 @@
+import { parseRealIsoDate } from '../lib/seoHelpers';
+
 export default function ArticleSchema({ post }) {
   if (!post) return null;
 
   const parseIsoDate = (dateStr) => {
-    if (!dateStr) return new Date().toISOString();
-    if (typeof dateStr === 'string' && dateStr.includes('/')) {
-      const parts = dateStr.split('/');
-      if (parts.length === 3) {
-        const [day, month, year] = parts;
-        const parsed = new Date(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`);
-        if (!isNaN(parsed.getTime())) {
-          return parsed.toISOString();
-        }
-      }
-    }
-    const parsed = new Date(dateStr);
-    return !isNaN(parsed.getTime()) ? parsed.toISOString() : new Date().toISOString();
+    const iso = parseRealIsoDate(dateStr);
+    return iso ? `${iso}T00:00:00.000Z` : undefined;
   };
 
   const titleText = post.rewrittenTitle || post.title || 'Government Job Vacancy Alert';
   const descText = post.metaDescription || post.shortInfo || `${titleText} recruitment notification, eligibility criteria, important dates, and official application details.`;
   const pageUrl = `https://sarkarijobalerts.com/job/${post.slug}/`;
   const datePublished = parseIsoDate(post.publishedDate || post.postDate);
-  const dateModified = parseIsoDate(post.updatedDate || post.postDate || post.publishedDate);
+  const dateModified = parseIsoDate(post.updatedDate || post.publishedDate || post.postDate);
 
   const keywordsList = [
     post.primaryKeyword,
@@ -47,9 +38,8 @@ export default function ArticleSchema({ post }) {
     datePublished,
     dateModified,
     author: {
-      '@type': 'Person',
-      name: 'Rohit Sharma',
-      jobTitle: 'Senior Government Recruitment Analyst & Chief Editor',
+      '@type': 'Organization',
+      name: 'SarkariJobAlerts Editorial Team',
       url: 'https://sarkarijobalerts.com/about/',
     },
     publisher: {

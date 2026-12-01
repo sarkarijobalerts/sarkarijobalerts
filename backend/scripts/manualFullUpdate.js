@@ -12,6 +12,8 @@ import { sendTelegramMessage } from '../services/telegramService.js';
 import { sendFacebookPost } from '../services/facebookService.js';
 import { buildSitemapFromPosts } from './generateSitemap.js';
 import { deployToHostinger } from './deployHostingerViaMcp.js';
+import { validatePostBeforePublish } from '../services/postValidator.js';
+import { classifyPost } from '../../frontend/lib/classifyPost.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
@@ -40,52 +42,20 @@ async function verifyUrlLiveWithRetries(url, maxRetries = 3) {
 }
 
 function detectTrueCategory(title, rewrittenTitle, sourceUrl, fallbackCategory) {
-  const t = (String(title || '') + ' ' + String(rewrittenTitle || '') + ' ' + String(sourceUrl || '')).toLowerCase();
-  if (
-    t.includes('final result') ||
-    t.includes('exam result') ||
-    t.includes('written result') ||
-    t.includes('marks') ||
-    t.includes('score card') ||
-    t.includes('scorecard') ||
-    t.includes('cutoff') ||
-    t.includes('cut off') ||
-    t.includes('cut-off') ||
-    t.includes('merit list') ||
-    t.includes('selection list') ||
-    t.includes('result declared') ||
-    t.includes('download result')
-  ) {
-    return 'Results';
-  }
-  if (
-    t.includes('answer key') ||
-    t.includes('ans key') ||
-    t.includes('response sheet') ||
-    t.includes('omr sheet') ||
-    t.includes('objection') ||
-    t.includes('paper solution')
-  ) {
-    return 'Answer Key';
-  }
-  if (
-    t.includes('admit card') ||
-    t.includes('hall ticket') ||
-    t.includes('call letter') ||
-    t.includes('exam city') ||
-    t.includes('city intimation') ||
-    t.includes('exam date')
-  ) {
-    return 'Admit Cards';
-  }
-  if (
-    t.includes('syllabus') ||
-    t.includes('exam pattern') ||
-    t.includes('scheme of exam')
-  ) {
-    return 'Syllabus';
-  }
-  return fallbackCategory || 'Latest Jobs';
+  return classifyPost({ title, rewrittenTitle, sourceUrl, category: fallbackCategory });
+}
+
+function buildCleanSlug(rawTitle, existingSlugs) {
+  const base = String(rawTitle || 'govt-job-update')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+    .slice(0, 65)
+    .replace(/-+$/, '');
+  if (!existingSlugs.has(base)) return base;
+  let counter = 2;
+  while (existingSlugs.has(`${base}-${counter}`)) counter++;
+  return `${base}-${counter}`;
 }
 
 async function runManualFullUpdate() {
@@ -178,7 +148,7 @@ async function runManualFullUpdate() {
 
         const details = aiResult.jobDetails || {};
         const seo = aiResult.seo || {};
-        const slug = seo.slug || item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const slug = buildCleanSlug(seo.slug || item.title, existingSlugs);
 
         if (existingSlugs.has(slug)) {
           console.log(`   ⚠️ Slug '${slug}' already exists in seedPosts.json, skipping.`);
@@ -214,6 +184,19 @@ async function runManualFullUpdate() {
           importantLinks: details.importantLinks || rawData.officialLinks || [],
           publishedDate: new Date().toISOString(),
         };
+
+        const validation = await validatePostBeforePublish(postRecord, { checkLinks: true });
+        if (!validation.valid) {
+          const draftsDir = path.resolve(__dirname, '../drafts');
+          if (!fs.existsSync(draftsDir)) fs.mkdirSync(draftsDir, { recursive: true });
+          fs.writeFileSync(
+            path.join(draftsDir, `${slug}.json`),
+            JSON.stringify({ ...postRecord, status: 'draft', validationErrors: validation.errors }, null, 2),
+            'utf8'
+          );
+          console.warn(`   ⚠️ Blocked publish (saved to drafts): ${validation.errors.join('; ')}`);
+          continue;
+        }
 
         newScrapedPosts.push(postRecord);
         existingPosts.unshift(postRecord);

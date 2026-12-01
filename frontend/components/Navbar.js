@@ -15,7 +15,7 @@ export default function Navbar() {
             />
             <div>
               <span className="text-xl sarkari-gradient-text font-black">SarkariJobAlerts</span>
-              <span className="text-[10px] block text-cyan-400 font-bold tracking-widest uppercase">AUTOMATED GOVT ALERTS</span>
+              <span className="text-[10px] block text-cyan-400 font-bold tracking-widest uppercase">VERIFIED GOVT JOB ALERTS</span>
             </div>
           </Link>
 

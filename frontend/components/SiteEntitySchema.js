@@ -17,7 +17,7 @@ export default function SiteEntitySchema() {
           height: 512,
         },
         image: 'https://sarkarijobalerts.com/og-banner.png',
-        description: 'SarkariJobAlerts.com is India’s premier automated government job alert portal, tracking over 200+ central and state recruitment boards 24/7 to provide instant updates on Latest Govt Jobs, Admit Cards, and Results.',
+        description: 'SarkariJobAlerts.com is an independent government job and exam alert portal that collects notifications from official websites and verifies key details before publishing.',
         foundingDate: '2024',
         knowsAbout: [
           'Government Jobs in India',
@@ -72,19 +72,11 @@ export default function SiteEntitySchema() {
         },
       },
       {
-        '@type': 'Person',
+        '@type': 'Organization',
         '@id': 'https://sarkarijobalerts.com/#author',
-        name: 'Rohit Sharma',
-        jobTitle: 'Senior Government Recruitment Analyst & Chief Editor',
-        worksFor: {
-          '@id': 'https://sarkarijobalerts.com/#organization',
-        },
+        name: 'SarkariJobAlerts Editorial Team',
         url: 'https://sarkarijobalerts.com/about/',
-        description: 'Senior Government Recruitment Analyst and Chief Editor at SarkariJobAlerts.com with over 7 years of experience analyzing UPSC, SSC, Railway, and State PSC notifications.',
-        sameAs: [
-          'https://sarkarijobalerts.com/about/',
-          'https://www.linkedin.com/company/sarkarijobalerts',
-        ],
+        description: 'Editorial verification team at SarkariJobAlerts.com reviewing official UPSC, SSC, Railway, Banking, and State PSC notifications.',
       },
     ],
   };

@@ -5,7 +5,7 @@ export default function SeoContentBlock() {
   const faqs = [
     {
       question: 'What is SarkariJobAlerts.com and how does it work?',
-      answer: 'SarkariJobAlerts.com is India’s premier automated government job alert portal. We monitor official recruitment notifications across central and state government departments 24/7, providing instant, AI-optimized updates on Latest Jobs, Admit Cards, and Examination Results.',
+      answer: 'SarkariJobAlerts.com is an independent government job and exam notification portal. We collect notifications from official websites and verify key details—including dates, eligibility, fees, and official links—before publishing.',
     },
     {
       question: 'Are all job notifications on SarkariJobAlerts.com free?',
@@ -21,7 +21,7 @@ export default function SeoContentBlock() {
     },
     {
       question: 'How often are job alerts updated on SarkariJobAlerts.com?',
-      answer: 'Our automated system updates job notifications every 30 minutes, ensuring you get real-time alerts the moment an official notification PDF or online application link is published.',
+      answer: 'We update job notifications daily as official recruitment notices, admit cards, answer keys, and exam results are published on government portals.',
     },
     {
       question: 'Where can I get direct links to apply online for Govt jobs?',
@@ -40,11 +40,9 @@ export default function SeoContentBlock() {
         datePublished: '2026-01-01T00:00:00+05:30',
         dateModified: '2026-10-15T12:00:00+05:30',
         author: {
-          '@type': 'Person',
-          name: 'Rohit Sharma',
-          jobTitle: 'Senior Government Recruitment Analyst & Chief Editor',
+          '@type': 'Organization',
+          name: 'SarkariJobAlerts Editorial Team',
           url: 'https://sarkarijobalerts.com/about/',
-          sameAs: 'https://sarkarijobalerts.com/about/',
         },
         publisher: {
           '@type': 'Organization',
@@ -106,19 +104,10 @@ export default function SeoContentBlock() {
             <span>
               Authored &amp; Fact-Checked by:{' '}
               <Link href="/about/" className="text-cyan-400 font-semibold hover:underline">
-                Rohit Sharma (Senior Govt Recruitment Analyst, SarkariJobAlerts Editorial Team)
+                SarkariJobAlerts Editorial Team
               </Link>
             </span>
           </span>
-          <span>•</span>
-          <span className="flex items-center space-x-1">
-            <span>Last Updated:</span>
-            <time dateTime="2026-10-15" className="text-emerald-400 font-semibold">
-              October 15, 2026
-            </time>
-          </span>
-          <span>•</span>
-          <span className="text-slate-400">Automated Crawl Cycle: Every 30 Minutes</span>
         </div>
 
         <div className="prose prose-invert max-w-none text-slate-300 text-sm sm:text-base leading-relaxed space-y-6">
@@ -132,8 +121,7 @@ export default function SeoContentBlock() {
           </p>
 
           <p>
-            That is where <strong>SarkariJobAlerts.com</strong> automated platform steps in. 
-            We monitor over 200+ official recruitment portals 24/7—including named government authorities such as the{' '}
+            At <strong>SarkariJobAlerts.com</strong>, we collect notifications from official websites and verify key details before publishing—covering major authorities such as the{' '}
             <a
               href="https://ssc.gov.in"
               target="_blank"
@@ -178,84 +166,28 @@ export default function SeoContentBlock() {
             >
               National Career Service (NCS Portal)
             </a>
-            —bringing you instant, verified, and AI-optimized alerts without clutter.
+            .
           </p>
-
-          {/* Outbound Authority Quotation */}
-          <blockquote className="border-l-4 border-cyan-500 pl-4 py-3 italic text-slate-300 bg-slate-900/60 rounded-r-xl my-4 text-sm leading-relaxed">
-            &ldquo;Ensuring transparent, timely, and accessible recruitment alerts across all central and state departments empowers youth nationwide to participate in nation-building careers.&rdquo;
-            <footer className="text-xs text-slate-400 mt-1.5 not-italic font-semibold">
-              — <em>National Career Service (NCS) &amp; Ministry of Labour and Employment, Government of India</em>
-            </footer>
-          </blockquote>
 
           {/* Question-Style H3 Heading */}
           <h3 className="text-xl font-bold text-cyan-400 mt-8 mb-3 flex items-center space-x-2">
             <Globe className="w-5 h-5 text-cyan-400" />
-            <span>Why Choose SarkariJobAlerts.com for Latest Govt Jobs 2026?</span>
+            <span>Why Use SarkariJobAlerts.com for Govt Job Updates?</span>
           </h3>
           <p>
-            Traditional job portals are often slow, difficult to navigate, or filled with outdated links. 
-            SarkariJobAlerts.com is built with cutting-edge web architecture designed for ultra-fast loading speed 
-            on both mobile devices and desktop screens. Here is why millions of job seekers rely on our platform:
+            SarkariJobAlerts.com is designed for fast loading on mobile and desktop with direct links to official recruitment notifications:
           </p>
 
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 my-4 list-none pl-0">
             <li className="flex items-start space-x-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
               <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span><strong>Instant 30-Minute Automation:</strong> Our automated system fetches new job postings every 30 minutes directly from government sources.</span>
+              <span><strong>Verified Official Details:</strong> Dates, application fees, age limits, and vacancy counts are checked against the official notification PDF.</span>
             </li>
             <li className="flex items-start space-x-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
               <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span><strong>AI-Optimized Concise Summaries:</strong> Key eligibility rules, fee structures, age limits, and vacancy counts are formatted clearly.</span>
-            </li>
-            <li className="flex items-start space-x-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span><strong>Direct Official Links:</strong> 100% verified apply online links and official notification PDF downloads for every job post.</span>
-            </li>
-            <li className="flex items-start space-x-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span><strong>Google Jobs Rich Snippets:</strong> Embedded <code>JobPosting</code> JSON-LD schema ensures our listings rank directly in Google Search.</span>
+              <span><strong>Direct Official Links:</strong> Direct apply online links and official website links on every notification page.</span>
             </li>
           </ul>
-
-          {/* Question-Style H3 Heading */}
-          <h3 className="text-xl font-bold text-indigo-400 mt-8 mb-4">
-            How Does SarkariJobAlerts.com Compare to Traditional Job Portals?
-          </h3>
-          <div className="overflow-x-auto my-6 rounded-xl border border-slate-800">
-            <table className="w-full min-w-[500px] text-left text-sm text-slate-300 border-collapse">
-              <thead className="bg-slate-900 text-xs font-bold text-slate-400 uppercase">
-                <tr>
-                  <th className="py-3 px-4">Feature</th>
-                  <th className="py-3 px-4 text-cyan-400">SarkariJobAlerts.com</th>
-                  <th className="py-3 px-4 text-slate-400">Traditional Portals</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800 bg-slate-950/40">
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Update Frequency</td>
-                  <td className="py-3 px-4 text-emerald-400 font-bold">Real-time (Every 30 mins)</td>
-                  <td className="py-3 px-4 text-slate-400">Manual / Delayed (24-48 hrs)</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Mobile Speed &amp; UX</td>
-                  <td className="py-3 px-4 text-emerald-400 font-bold">Ultra-fast Next.js Clean Layout</td>
-                  <td className="py-3 px-4 text-slate-400">Heavy ads &amp; broken layouts</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Factual Accuracy</td>
-                  <td className="py-3 px-4 text-emerald-400 font-bold">100% Exact Dates, Fees &amp; Links</td>
-                  <td className="py-3 px-4 text-slate-400">Frequent copy-paste errors</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-semibold text-white">Google Jobs Snippet Integration</td>
-                  <td className="py-3 px-4 text-emerald-400 font-bold">Automatic JobPosting JSON-LD</td>
-                  <td className="py-3 px-4 text-slate-400">Missing or invalid schema</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
 
           {/* Question-Style H3 Heading */}
           <h3 className="text-xl font-bold text-amber-400 mt-8 mb-3">

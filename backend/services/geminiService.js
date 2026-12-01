@@ -108,8 +108,8 @@ export const jobPostResponseSchema = {
 };
 
 const systemPrompt = `Target: sarkarijobalerts.com Post Database
-Task: Read the raw factual data (job title, dates, eligibility) for this government notification. Generate a 600+ word, highly structured HTML article / structured JSON record.
-Constraint: DO NOT copy standard government phrasing. Write as a helpful career counselor giving advice to a candidate. Create unique paragraphs for the "Selection Process", "Preparation Strategy & Syllabus Breakdown", and "Expert Take". Output must include a descriptive intro, factual data for dates/fees, an ordered step-by-step list for how to apply (detailing photos, signatures, certificates), and 3-4 unique FAQs addressing candidate concerns (e.g. final year eligibility, negative marking, document prep). Keep all factual dates, fees, and links 100% accurate. Avoid AI clichés (e.g. "delve", "testament", "realm", "pivotal milestone").`;
+Task: Read the raw factual data for this government notification and structure it accurately into JSON.
+Constraint: Use ONLY facts explicitly present in the raw notification. NEVER invent dates, fees, age limits, vacancies, salary, or "likely/typically" filler. If a field is not stated in the source, leave it empty or omit it. Keep all dates, fees, and official links 100% accurate and complete (never end mid-sentence).`;
 
 /**
  * Process raw scraped job posting text using Gemini API with exact responseSchema.

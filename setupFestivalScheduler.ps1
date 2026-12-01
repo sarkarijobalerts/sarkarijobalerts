@@ -1,4 +1,4 @@
-﻿$vbsPath = Join-Path $PSScriptRoot "runSilentFestivalBroadcast.vbs"
+$vbsPath = Join-Path $PSScriptRoot "runSilentFestivalBroadcast.vbs"
 $action = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$vbsPath`""
 $trigger = New-ScheduledTaskTrigger -Daily -At "08:00 AM"
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -Hidden -ExecutionTimeLimit (New-TimeSpan -Hours 1)

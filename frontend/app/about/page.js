@@ -3,10 +3,10 @@ import { ShieldCheck, Target, Zap, Award, ArrowLeft, UserCheck, CheckCircle2 } f
 
 export const metadata = {
   title: 'About Us & Editorial Standards',
-  description: 'Learn about SarkariJobAlerts.com, our editorial team led by Rohit Sharma, and our verified real-time government job alert notification process.',
+  description: 'Learn about SarkariJobAlerts.com, our editorial team, and how we verify government job notifications from official websites.',
   openGraph: {
     title: 'About Us & Editorial Standards',
-    description: 'Learn about SarkariJobAlerts.com, our editorial team led by Rohit Sharma, and our verified real-time government job alert notification process.',
+    description: 'Learn about SarkariJobAlerts.com, our editorial team, and how we verify government job notifications from official websites.',
     url: 'https://sarkarijobalerts.com/about/',
     siteName: 'SarkariJobAlerts',
     images: [
@@ -25,7 +25,7 @@ export const metadata = {
     site: '@SarkariJobAlert',
     creator: '@SarkariJobAlert',
     title: 'About Us & Editorial Standards',
-    description: 'Learn about SarkariJobAlerts.com, our editorial team led by Rohit Sharma, and our verified real-time government job alert notification process.',
+    description: 'Learn about SarkariJobAlerts.com, our editorial team, and how we verify government job notifications from official websites.',
     images: ['https://sarkarijobalerts.com/og-banner.png'],
   },
   alternates: {
@@ -39,7 +39,6 @@ export default function AboutPage() {
     '@type': 'AboutPage',
     name: 'About SarkariJobAlerts.com and Editorial Team',
     url: 'https://sarkarijobalerts.com/about/',
-    dateModified: '2026-10-15T12:00:00+05:30',
     publisher: {
       '@type': 'Organization',
       name: 'SarkariJobAlerts',
@@ -47,18 +46,9 @@ export default function AboutPage() {
       logo: 'https://sarkarijobalerts.com/icon.png',
     },
     mainEntity: {
-      '@type': 'Person',
-      name: 'Rohit Sharma',
-      jobTitle: 'Senior Government Recruitment Analyst & Chief Editor',
-      description: 'Senior Government Recruitment Analyst with 15+ years of digital experience in analyzing and curating accurate government notifications, UPSC, SSC, RRB, Banking, and State PSC vacancy updates.',
-      worksFor: {
-        '@type': 'Organization',
-        name: 'SarkariJobAlerts',
-      },
-      sameAs: [
-        'https://sarkarijobalerts.com/about/',
-        'https://www.linkedin.com/company/sarkarijobalerts',
-      ],
+      '@type': 'Organization',
+      name: 'SarkariJobAlerts Editorial Team',
+      description: 'Editorial verification team collecting and verifying official government job notifications, admit cards, and exam results.',
     },
   };
 
@@ -81,16 +71,12 @@ export default function AboutPage() {
         <div className="border-b border-slate-800 pb-4">
           <h1 className="text-3xl font-extrabold text-white">About SarkariJobAlerts.com</h1>
           <p className="text-sm text-cyan-400 font-semibold mt-1">
-            Empowering Job Seekers Across India with Automated, Real-Time Government Job Updates
+            Official Government Job, Admit Card &amp; Exam Result Updates
           </p>
-          <div className="flex items-center space-x-2 text-xs text-slate-400 mt-2">
-            <span>Last Updated &amp; Reviewed:</span>
-            <time dateTime="2026-10-15" className="text-emerald-400 font-semibold">October 15, 2026</time>
-          </div>
         </div>
 
         <p className="text-sm sm:text-base leading-relaxed">
-          <strong>SarkariJobAlerts.com</strong> is a dedicated independent news and educational portal designed to streamline the government job search process for millions of aspirants in India. Our mission is to make official recruitment notifications, examination admit cards, and result announcements accessible to everyone instantly, clearly, and without confusion.
+          <strong>SarkariJobAlerts.com</strong> is an independent informational portal. We collect notifications from official government websites and verify key details—dates, fees, age limits, and official links—before publishing.
         </p>
 
         {/* Core Pillars */}
@@ -99,9 +85,9 @@ export default function AboutPage() {
             <div className="p-2 rounded-lg bg-cyan-500/20 text-cyan-400 w-fit">
               <Zap className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-white text-base">Real-Time Automation</h3>
+            <h3 className="font-bold text-white text-base">Official Source Collection</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Our automated system scans central and state government recruitment portals every 30 minutes to capture official notifications the moment they are released.
+              We monitor central and state government recruitment websites and link directly to the primary notification PDF and official portal.
             </p>
           </div>
 
@@ -130,7 +116,7 @@ export default function AboutPage() {
           
           <div className="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
             <p>
-              Every notification published on SarkariJobAlerts.com is curated, summarized, and verified by our editorial desk led by <strong>Rohit Sharma</strong> (Senior Government Recruitment Analyst &amp; Chief Editor). With over 15 years of digital experience in analyzing public sector vacancy gazettes and curating accurate educational information, our team cross-verifies:
+              Every notification published on SarkariJobAlerts.com is reviewed and verified by the <strong>SarkariJobAlerts Editorial Team</strong> against the primary official notification before publishing:
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
               <li className="flex items-center space-x-2">

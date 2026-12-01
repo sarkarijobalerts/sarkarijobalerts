@@ -102,7 +102,7 @@ export async function GET() {
   <channel>
     <title>SarkariJobAlerts - Latest Govt Job Alerts &amp; Notifications</title>
     <link>${siteUrl}/</link>
-    <description>Realtime automated Sarkari job alerts, admit cards, exam results and government recruitment notifications.</description>
+    <description>Verified Sarkari job alerts, admit cards, exam results and government recruitment notifications.</description>
     <language>en-in</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />

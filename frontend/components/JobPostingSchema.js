@@ -38,27 +38,29 @@ export default function JobPostingSchema({ post }) {
         (d.eventName || d.title || '').toLowerCase().includes('closing date') ||
         (d.eventName || d.title || '').toLowerCase().includes('last date to apply')
     );
+    // Only use if date is in the future
     if (lastDateEntry) {
       const val = lastDateEntry.dateValue || lastDateEntry.dateVal;
       if (val && !val.toLowerCase().includes('refer')) {
         const parsed = parseIsoDate(val);
         const parsedMs = new Date(parsed).getTime();
-        // Only use if date is in the future
         if (!isNaN(parsedMs) && parsedMs > Date.now()) {
           return parsed;
         }
       }
     }
-    // Fallback: 60 days in future to prevent expired schema errors
-    return new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString();
+    return null;
   })();
+
+  if (!validThroughDate) return null;
 
   const orgName = post.organizationName || post.organization || 'Government Recruitment Board';
   
   const rawOfficialUrl = 
     (post.importantLinks && post.importantLinks[0] && post.importantLinks[0].url) ||
     (post.officialLinks && post.officialLinks[0] && post.officialLinks[0].url);
-  const officialUrl = rawOfficialUrl && rawOfficialUrl.startsWith('http') ? rawOfficialUrl : 'https://sarkarijobalerts.com';
+  if (!rawOfficialUrl || !rawOfficialUrl.startsWith('http')) return null;
+  const officialUrl = rawOfficialUrl.trim().split(/\s+/)[0];
 
   const titleText = post.rewrittenTitle || post.title || 'Government Job Vacancy Alert';
   const descText = post.metaDescription || post.shortInfo || titleText;

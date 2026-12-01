@@ -8,12 +8,11 @@ import SiteEntitySchema from '../components/SiteEntitySchema';
 export const metadata = {
   metadataBase: new URL('https://sarkarijobalerts.com'),
   title: {
-    default: 'Sarkari Result 2026 – Sarkari Naukri & Latest Govt Jobs',
+    default: 'Sarkari Job Alerts: Latest Govt Jobs 2026, Admit Card, Result & Answer Key',
     template: '%s | SarkariJobAlerts',
   },
-  description: 'Sarkari Job Alerts 2026: Real-time notifications for latest govt jobs, sarkari results, admit cards, and recruitment notices for SSC, Railway, UPSC & Banking.',
-  keywords: ['sarkari result', 'sarkari naukri', 'latest govt jobs 2026', 'apply online govt jobs', 'sarkari job alerts', 'admit card download', 'SSC recruitment 2026', 'railway jobs', 'UPSC notification'],
-  authors: [{ name: 'Rohit Sharma, SarkariJobAlerts Editorial Team', url: 'https://sarkarijobalerts.com/about/' }],
+  description: 'Sarkari Job Alerts: Official updates on Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus across Central and State boards.',
+  authors: [{ name: 'SarkariJobAlerts Editorial Team', url: 'https://sarkarijobalerts.com/about/' }],
   creator: 'SarkariJobAlerts Editorial Team',
   publisher: 'SarkariJobAlerts',
   robots: {
@@ -28,8 +27,8 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: 'Sarkari Result 2026 – Sarkari Naukri & Latest Govt Jobs',
-    description: 'Sarkari Job Alerts 2026: Real-time notifications for latest govt jobs, sarkari results, admit cards, and recruitment notices for SSC, Railway, UPSC & Banking.',
+    title: 'Sarkari Job Alerts: Latest Govt Jobs 2026, Admit Card, Result & Answer Key',
+    description: 'Sarkari Job Alerts: Official updates on Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus across Central and State boards.',
     url: 'https://sarkarijobalerts.com/',
     siteName: 'SarkariJobAlerts',
     images: [
@@ -37,7 +36,7 @@ export const metadata = {
         url: 'https://sarkarijobalerts.com/sarkari-job.jpg',
         width: 1200,
         height: 675,
-        alt: 'Sarkari Result & Sarkari Naukri 2026 – SarkariJobAlerts.com',
+        alt: 'Sarkari Job Alerts 2026 – SarkariJobAlerts.com',
       },
     ],
     locale: 'en_IN',
@@ -47,8 +46,8 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@SarkariJobAlert',
     creator: '@SarkariJobAlert',
-    title: 'Sarkari Result & Sarkari Naukri 2026 – Latest Govt Jobs, Apply Online Govt Jobs',
-    description: 'Sarkari Job Alerts 2026: Get real-time sarkari naukri notifications, sarkari result updates, and admit card links.',
+    title: 'Sarkari Job Alerts: Latest Govt Jobs 2026, Admit Card, Result & Answer Key',
+    description: 'Sarkari Job Alerts: Official updates on Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus across Central and State boards.',
     images: ['https://sarkarijobalerts.com/sarkari-job.jpg'],
   },
   alternates: {
@@ -76,7 +75,7 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="application/rss+xml" title="SarkariJobAlerts RSS Feed" href="/rss.xml" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="author" content="Rohit Sharma, SarkariJobAlerts Editorial Team" />
+        <meta name="author" content="SarkariJobAlerts Editorial Team" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1815409654667822"
@@ -85,7 +84,7 @@ export default function RootLayout({ children }) {
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="C9BXfs/kiNaI3aLJ69SADg"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LZX9S60MR4"

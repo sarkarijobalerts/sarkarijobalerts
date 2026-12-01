@@ -38,10 +38,10 @@ export default function ThreeColumnLayout({
       <div className="mb-8 text-center space-y-3">
         <div className="inline-flex items-center space-x-2 bg-indigo-950/80 border border-indigo-700/50 px-4 py-1.5 rounded-full text-xs font-semibold text-indigo-300 shadow-sm">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span>Real-time Scraped & AI Optimized Job Alerts</span>
+          <span>Verified Official Govt Job &amp; Exam Alerts</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          <span className="sarkari-gradient-text">Sarkari Result & Sarkari Naukri</span> 2026 – Latest Govt Jobs & Apply Online Govt Jobs
+          <span className="sarkari-gradient-text">Sarkari Job Alerts</span>: Latest Govt Jobs 2026, Admit Card, Result &amp; Answer Key
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
           Free instant updates on the Latest Govt Jobs 2026, Sarkari Naukri Notifications, Entrance Exam Admit Cards, and Official Sarkari Result Declarations across India.

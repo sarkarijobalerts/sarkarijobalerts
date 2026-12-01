@@ -4,6 +4,8 @@ import JobPostingSchema from '../../../components/JobPostingSchema';
 import ArticleSchema from '../../../components/ArticleSchema';
 import FAQSchema from '../../../components/FAQSchema';
 import AuthorBio from '../../../components/AuthorBio';
+import Breadcrumbs from '../../../components/Breadcrumbs';
+import StickyAlertBar from '../../../components/StickyAlertBar';
 import seedPosts from '../../../lib/seedPosts.json';
 import expiredSlugs from '../../../lib/expiredSlugs.json';
 import {
@@ -25,33 +27,20 @@ import {
   AlertCircle
 } from 'lucide-react';
 import RichTextWithLinks from '../../../components/RichTextWithLinks';
+import {
+  cleanText,
+  buildSeoTitle,
+  buildMetaDescription,
+  parseRealIsoDate,
+  passesQualityGate,
+  getOfficialSourceUrl,
+} from '../../../lib/seoHelpers';
+import { matchExamHub } from '../../../lib/examHubs';
 
 export const dynamic = 'force-static';
 
-// Strict view-layer sanitizer helper
-function cleanText(text, maxLen = 120) {
-  if (!text || typeof text !== 'string') return '';
-  return text
-    .replace(/<script\b[^<]*>([\s\S]*?)<\/script>/gi, '')
-    .replace(/<style\b[^<]*>([\s\S]*?)<\/style>/gi, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/[\r\n\t]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .substring(0, maxLen);
-}
-
-function toIsoDate(dateStr) {
-  if (!dateStr) return new Date().toISOString().split('T')[0];
-  if (typeof dateStr === 'string' && dateStr.includes('/')) {
-    const parts = dateStr.split('/');
-    if (parts.length === 3) {
-      const [d, m, y] = parts;
-      return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-    }
-  }
-  const parsed = new Date(dateStr);
-  return !isNaN(parsed.getTime()) ? parsed.toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+function toIsoDate(dateStr, fallbackYear = null) {
+  return parseRealIsoDate(dateStr, fallbackYear) || '';
 }
 
 export async function generateStaticParams() {
@@ -94,33 +83,9 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const brand = ' | SarkariJobAlerts';
-  const maxTitleLen = 55;
-  const maxRawLen = maxTitleLen - brand.length; // 36 characters
-  let rawTitle = cleanText(post.rewrittenTitle || post.title || post.postName, 60);
-  if (rawTitle.length > maxRawLen) {
-    rawTitle = `${rawTitle.slice(0, maxRawLen - 3).trim()}...`;
-  }
-  const finalTitle = `${rawTitle}${brand}`;
-
-  let description = cleanText(post.metaDescription || post.shortInfo, 160);
-  if (!description || description.length < 75) {
-    const orgName = cleanText(post.organizationName || post.organization || 'Govt', 30);
-    if (post.category === 'Results') {
-      description = `Check ${rawTitle} results, cutoff marks, and merit list released by ${orgName}. Direct scorecard download link and verification guide.`;
-    } else if (post.category === 'Admit Cards') {
-      description = `Download ${rawTitle} admit card, exam city intimation slip, and hall ticket released by ${orgName}. Check exam dates and reporting instructions.`;
-    } else if (post.category === 'Answer Key') {
-      description = `Download ${rawTitle} official answer key and question paper solution by ${orgName}. Calculate raw marks and submit online objections.`;
-    } else if (post.category === 'Syllabus') {
-      description = `Download ${rawTitle} exam syllabus, pattern, and subject-wise marks distribution PDF released by ${orgName}. Preparation strategy and tips.`;
-    } else {
-      description = `${rawTitle} notification announced by ${orgName}. Check eligibility criteria, age limit, vacancies, and step-by-step apply online guide.`;
-    }
-  }
-  if (description.length > 160) {
-    description = description.slice(0, 157).trim() + '...';
-  }
+  const finalTitle = buildSeoTitle(post);
+  const description = buildMetaDescription(post);
+  const indexable = passesQualityGate(post);
 
   const staticBannerUrl = 'https://sarkarijobalerts.com/sarkari-job.jpg';
 
@@ -129,6 +94,9 @@ export async function generateMetadata({ params }) {
       absolute: finalTitle,
     },
     description,
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: `https://sarkarijobalerts.com/job/${params.slug}/`,
     },
@@ -147,6 +115,8 @@ export async function generateMetadata({ params }) {
       ],
       locale: 'en_IN',
       type: 'article',
+      publishedTime: parseRealIsoDate(post.publishedDate || post.postDate) || undefined,
+      modifiedTime: parseRealIsoDate(post.updatedDate || post.publishedDate || post.postDate) || undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -200,7 +170,8 @@ export default async function JobDetailPage({ params }) {
   const roleName = cleanText(post.postName || postTitle, 80);
   const totalPostsText = cleanText(post.totalVacancies, 30) || 'Various Posts';
   const isoDate = toIsoDate(post.publishedDate || post.postDate);
-  const isoModified = toIsoDate(post.updatedDate || post.postDate || post.publishedDate);
+  const isoModified = toIsoDate(post.updatedDate || post.publishedDate || post.postDate);
+  const examHub = matchExamHub(post);
 
   // Circular related posts linking: guarantees every post gets at least 6 incoming dofollow links
   const categoryPosts = seedPosts.filter((p) => p.category === post.category);
@@ -224,13 +195,29 @@ export default async function JobDetailPage({ params }) {
     relatedPosts.push(...additional);
   }
 
+  const catHref =
+    post.category === 'Results' ? '/results/' :
+    post.category === 'Admit Cards' ? '/admit-cards/' :
+    post.category === 'Answer Key' ? '/answer-key/' :
+    post.category === 'Syllabus' ? '/syllabus/' :
+    post.category === 'Notices' ? '/notices/' : '/latest-jobs/';
+
   return (
     <article className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      {/* Schema.org NewsArticle Structured Data (Machine Readability & AI Discoverability) */}
-      <ArticleSchema post={post} />
-
-      {/* Schema.org JobPosting Structured Data (Strictly for active recruitment jobs) */}
-      {(!post.category || post.category === 'Latest Jobs') && <JobPostingSchema post={post} />}
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: post.category || 'Latest Jobs', href: catHref },
+          ...(examHub ? [{ label: examHub.name, href: `/exams/${examHub.slug}/` }] : []),
+          { label: postTitle, href: `/job/${post.slug}/` },
+        ]}
+      />
+      {/* Schema.org JobPosting on valid active recruitments; NewsArticle on non-job pages */}
+      {(!post.category || post.category === 'Latest Jobs') && passesQualityGate(post) ? (
+        <JobPostingSchema post={post} />
+      ) : (
+        <ArticleSchema post={post} />
+      )}
 
       {/* Back Navigation */}
       <Link
@@ -258,6 +245,13 @@ export default async function JobDetailPage({ params }) {
             {post.category === 'Syllabus' && `${postTitle} – Detailed Exam Pattern, Syllabus & Marking Scheme PDF`}
             {(!post.category || post.category === 'Latest Jobs') && `${postTitle} Recruitment 2026 – Apply Online, Eligibility, Notification PDF`}
           </h1>
+          <p className="text-xs text-slate-400">
+            {post.category === 'Results' && 'सरकारी रिजल्ट 2026: मेरिट लिस्ट, कट-ऑफ और स्कोरकार्ड देखें।'}
+            {post.category === 'Admit Cards' && 'एडमिट कार्ड 2026: हॉल टिकट और परीक्षा शहर की जानकारी डाउनलोड करें।'}
+            {post.category === 'Answer Key' && 'आंसर की 2026: आधिकारिक उत्तर कुंजी और आपत्ति विवरण देखें।'}
+            {post.category === 'Syllabus' && 'सिलेबस 2026: परीक्षा पैटर्न और पाठ्यक्रम पीडीएफ देखें।'}
+            {(!post.category || post.category === 'Latest Jobs') && 'सरकारी नौकरी 2026: पात्रता, आयु सीमा, शुल्क और आवेदन लिंक देखें।'}
+          </p>
           <div className="pt-1">
             <span className="text-xs sm:text-sm font-extrabold text-cyan-400 tracking-widest uppercase bg-slate-900 border border-cyan-500/30 px-4 py-1 rounded-full inline-block shadow-inner">
               WWW.SARKARIJOBALERTS.COM
@@ -268,7 +262,7 @@ export default async function JobDetailPage({ params }) {
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs text-slate-400">
             <span className="inline-flex items-center space-x-1.5 text-slate-300 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-full">
               <UserCheck className="w-3.5 h-3.5 text-cyan-400" />
-              <span>By <Link href="/about/" className="text-cyan-400 hover:underline font-semibold">Rohit Sharma</Link> (Senior Analyst, 15+ Yrs Exp)</span>
+              <span>By <Link href="/about/" className="text-cyan-400 hover:underline font-semibold">SarkariJobAlerts Editorial Team</Link></span>
             </span>
             <span className="inline-flex items-center space-x-1.5 text-slate-300 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-full">
               <Calendar className="w-3.5 h-3.5 text-emerald-400" />
@@ -283,6 +277,15 @@ export default async function JobDetailPage({ params }) {
                 {isoDate}
               </time>
             </span>
+            {examHub && (
+              <Link
+                href={`/exams/${examHub.slug}/`}
+                className="inline-flex items-center space-x-1.5 text-cyan-300 bg-cyan-950/50 border border-cyan-500/40 px-3 py-1 rounded-full hover:bg-cyan-900/60"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>{examHub.name} Exam Hub</span>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -291,310 +294,246 @@ export default async function JobDetailPage({ params }) {
           <img
             src="/sarkari-job.jpg"
             alt={`${postTitle} - Sarkari Job Alerts`}
+            width={1200}
+            height={675}
             className="w-full max-h-[420px] object-cover"
             loading="eager"
           />
         </div>
 
         {/* =========================================================================
-            SECTION 1: OVERVIEW & EXPERT TAKE (150+ Words Original Analysis)
+            SECTION 1: FACTUAL OVERVIEW & WHAT CHANGED
            ========================================================================= */}
-        <section className="p-6 sm:p-8 bg-slate-900/50 border-b-2 border-slate-700 space-y-4">
-          <h2 className="text-xl sm:text-2xl font-black text-cyan-400 tracking-wide flex items-center space-x-2">
-            <Sparkles className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-            <span>Overview &amp; Expert Analysis</span>
-          </h2>
+        {(post.shortInfo || post.changeNote || post.whatChanged) && (
+          <section className="p-6 sm:p-8 bg-slate-900/50 border-b-2 border-slate-700 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-black text-cyan-400 tracking-wide flex items-center space-x-2">
+              <FileText className="w-5 h-5 text-cyan-400 flex-shrink-0" />
+              <span>Notification Overview</span>
+            </h2>
 
-          <div className="prose prose-invert max-w-none text-sm sm:text-base text-slate-300 leading-relaxed space-y-3.5">
-            <p>
-              {cleanText(post.expertTake, 1500) || `The ${org} has announced critical updates for ${roleName}. Candidates must verify all details and prepare accordingly.`}
-            </p>
+            {(post.changeNote || post.whatChanged) && (
+              <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs sm:text-sm text-emerald-300">
+                <strong>What Changed:</strong> {cleanText(post.changeNote || post.whatChanged, 300)}
+              </div>
+            )}
+
             {post.shortInfo && (
-              <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-1">
-                <strong className="text-cyan-400 block text-xs uppercase tracking-wider">Official Summary:</strong>
-                <p>{cleanText(post.shortInfo, 600)}</p>
-              </div>
-            )}
-            <p className="text-xs sm:text-sm text-amber-300/90 font-medium bg-amber-950/30 border border-amber-500/30 p-3.5 rounded-xl">
-              <strong>Advisory from Editorial Board:</strong> Aspirants are strongly encouraged to verify all dates and eligibility parameters directly from the official notification PDF. For online registrations or downloads, avoid peak traffic hours to prevent gateway timeouts.
-            </p>
-          </div>
-        </section>
-
-        {/* =========================================================================
-            SECTION 2: IMPORTANT DATES & APPLICATION FEE (Semantic <table> Tags)
-           ========================================================================= */}
-        <section className="border-b-2 border-slate-700 bg-slate-950">
-          <div className="p-6 border-b border-slate-800 bg-slate-900/30 text-center">
-            <h2 className="text-xl font-black text-emerald-400 uppercase tracking-wide flex items-center justify-center space-x-2">
-              <Calendar className="w-5 h-5 text-emerald-400" />
-              <span>Important Dates &amp; Application Fee</span>
-            </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Factual schedule and category-wise examination fee structure for {postTitle}.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800">
-            {/* Table 1: Important Dates */}
-            <div className="p-6 space-y-3">
-              <h3 className="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-                <Calendar className="w-4 h-4 text-emerald-400" />
-                <span>Important Dates Schedule</span>
-              </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
-                <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
-                  <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800">
-                    <tr>
-                      <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Recruitment Event</th>
-                      <th scope="col" className="py-3 px-4 text-right">Crucial Date</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950/60">
-                    {dates.length === 0 ? (
-                      <tr>
-                        <td colSpan={2} className="py-4 px-4 text-center text-slate-400">
-                          Please refer to the official notification for the complete schedule.
-                        </td>
-                      </tr>
-                    ) : (
-                      dates.map((d, i) => (
-                        <tr key={i} className="hover:bg-slate-900/50">
-                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">
-                            {cleanText(d.eventName || d.title, 60)}
-                          </td>
-                          <td className="py-3 px-4 font-bold text-emerald-400 text-right">
-                            {cleanText(d.dateValue || d.dateVal, 60)}
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Table 2: Application Fee */}
-            <div className="p-6 space-y-3">
-              <h3 className="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-                <CreditCard className="w-4 h-4 text-cyan-400" />
-                <span>Application Fee Breakdown</span>
-              </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
-                <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
-                  <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800">
-                    <tr>
-                      <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Candidate Category</th>
-                      <th scope="col" className="py-3 px-4 text-right">Fee (₹)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950/60">
-                    {fees.length === 0 ? (
-                      <tr>
-                        <td colSpan={2} className="py-4 px-4 text-center text-slate-400">
-                          General / OBC: ₹ 100/- • SC / ST / PwD: Exempted (As per Rules)
-                        </td>
-                      </tr>
-                    ) : (
-                      fees.map((f, i) => (
-                        <tr key={i} className="hover:bg-slate-900/50">
-                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">
-                            {cleanText(f.category, 60)}
-                          </td>
-                          <td className="py-3 px-4 font-bold text-cyan-400 text-right">
-                            {cleanText(f.amount || f.feeVal, 60)}
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-[11px] text-slate-400 italic pt-1">
-                • Mode of Payment: Online via State Bank of India (SBI) Gateway, Debit Card, Credit Card, Net Banking, or UPI.
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {cleanText(post.shortInfo, 0)}
               </p>
-            </div>
-          </div>
-        </section>
+            )}
+          </section>
+        )}
 
         {/* =========================================================================
-            SECTION 3: DETAILED ELIGIBILITY & SYLLABUS BREAKDOWN (200+ Words Analysis)
+            SECTION 2: IMPORTANT DATES & APPLICATION FEE (Fact-Only)
            ========================================================================= */}
-        <section className="p-6 sm:p-8 border-b-2 border-slate-700 bg-slate-900/40 space-y-6">
-          <div className="text-center space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-amber-400 uppercase tracking-wide flex items-center justify-center space-x-2">
-              <GraduationCap className="w-6 h-6 text-amber-400" />
-              <span>Detailed Eligibility &amp; Syllabus Breakdown</span>
-            </h2>
-            <p className="text-xs text-slate-400 max-w-2xl mx-auto">
-              In-depth analysis of qualifications, age relaxation criteria, and subject-wise examination syllabus.
-            </p>
-          </div>
-
-          {/* Age Limit & Relaxations Table */}
-          {post.ageLimit && (
-            <div className="space-y-3">
-              <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-                <UserCheck className="w-4 h-4 text-amber-400" />
-                <span>Age Limit Parameters (Statutory Government Rules)</span>
-              </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
-                <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
-                  <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800">
-                    <tr>
-                      <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Eligibility Parameter</th>
-                      <th scope="col" className="py-3 px-4 text-right">Applicable Rule</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950/70">
-                    {post.ageLimit.minAge && (
-                      <tr className="hover:bg-slate-900/50">
-                        <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Minimum Age Requirement</td>
-                        <td className="py-3 px-4 font-bold text-white text-right">{cleanText(post.ageLimit.minAge, 30)}</td>
-                      </tr>
-                    )}
-                    {post.ageLimit.maxAge && (
-                      <tr className="hover:bg-slate-900/50">
-                        <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Maximum Age Limit</td>
-                        <td className="py-3 px-4 font-bold text-white text-right">{cleanText(post.ageLimit.maxAge, 30)}</td>
-                      </tr>
-                    )}
-                    {post.ageLimit.asOnDate && (
-                      <tr className="hover:bg-slate-900/50">
-                        <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Crucial Date for Age Calculation</td>
-                        <td className="py-3 px-4 font-bold text-emerald-400 text-right">{cleanText(post.ageLimit.asOnDate, 50)}</td>
-                      </tr>
-                    )}
-                    <tr className="hover:bg-slate-900/50">
-                      <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Category Age Relaxation</td>
-                      <td className="py-3 px-4 text-slate-300 text-right text-xs">
-                        {cleanText(post.ageLimit.relaxationInfo, 180) || 'SC/ST: 5 Years, OBC (NCL): 3 Years, PwD Candidates: 10 Years as per Govt of India rules.'}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+        {(dates.length > 0 || fees.length > 0) && (
+          <section className="border-b-2 border-slate-700 bg-slate-950">
+            <div className="p-6 border-b border-slate-800 bg-slate-900/30 text-center">
+              <h2 className="text-xl font-black text-emerald-400 uppercase tracking-wide flex items-center justify-center space-x-2">
+                <Calendar className="w-5 h-5 text-emerald-400" />
+                <span>Important Dates{fees.length > 0 ? ' & Application Fee' : ''}</span>
+              </h2>
             </div>
-          )}
 
-          {/* Vacancy Breakdown Table */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-              <Building2 className="w-4 h-4 text-pink-400" />
-              <span>Post-Wise Vacancy &amp; Educational Qualification Details</span>
-            </h3>
-            <div className="overflow-x-auto rounded-xl border border-slate-800">
-              <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
-                <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800 text-center">
-                  <tr>
-                    <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Post Designation</th>
-                    <th scope="col" className="py-3 px-4 border-r border-slate-800 w-28">Total Posts</th>
-                    <th scope="col" className="py-3 px-4 border-r border-slate-800 w-28">Age Bracket</th>
-                    <th scope="col" className="py-3 px-4 text-left">Academic &amp; Technical Eligibility</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800 bg-slate-950/70">
-                  {vacancies.length === 0 ? (
-                    <tr>
-                      <td colSpan={4} className="py-4 px-4 text-center text-slate-400">
-                        Refer to the official notification PDF for detailed branch-wise and category-wise vacancy distribution.
-                      </td>
-                    </tr>
-                  ) : (
-                    vacancies.map((v, i) => (
-                      <tr key={i} className="hover:bg-slate-900/50">
-                        <td className="py-3.5 px-4 font-bold text-white border-r border-slate-800">{cleanText(v.postName, 80)}</td>
-                        <td className="py-3.5 px-4 text-center font-extrabold text-pink-400 border-r border-slate-800">{cleanText(v.totalPost || v.totalPosts, 30) || 'Various'}</td>
-                        <td className="py-3.5 px-4 text-center font-bold text-emerald-400 border-r border-slate-800">{cleanText(v.ageLimit, 30) || '18-35 Yrs'}</td>
-                        <td className="py-3.5 px-4 text-xs text-slate-300 leading-relaxed">• {cleanText(v.eligibility, 200)}</td>
-                      </tr>
-                    ))
+            <div className={`grid grid-cols-1 ${dates.length > 0 && fees.length > 0 ? 'md:grid-cols-2 md:divide-x' : ''} divide-y md:divide-y-0 divide-slate-800`}>
+              {dates.length > 0 && (
+                <div className="p-6 space-y-3">
+                  <h3 className="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                    <Calendar className="w-4 h-4 text-emerald-400" />
+                    <span>Important Dates</span>
+                  </h3>
+                  <div className="overflow-x-auto rounded-xl border border-slate-800">
+                    <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
+                      <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800">
+                        <tr>
+                          <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Event</th>
+                          <th scope="col" className="py-3 px-4 text-right">Date</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800 bg-slate-950/60">
+                        {dates.map((d, i) => (
+                          <tr key={i} className="hover:bg-slate-900/50">
+                            <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">
+                              {cleanText(d.eventName || d.title, 0)}
+                            </td>
+                            <td className="py-3 px-4 font-bold text-emerald-400 text-right">
+                              {cleanText(d.dateValue || d.dateVal, 0)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {fees.length > 0 && (
+                <div className="p-6 space-y-3">
+                  <h3 className="text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                    <CreditCard className="w-4 h-4 text-cyan-400" />
+                    <span>Application Fee</span>
+                  </h3>
+                  <div className="overflow-x-auto rounded-xl border border-slate-800">
+                    <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
+                      <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800">
+                        <tr>
+                          <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Category</th>
+                          <th scope="col" className="py-3 px-4 text-right">Fee</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800 bg-slate-950/60">
+                        {fees.map((f, i) => (
+                          <tr key={i} className="hover:bg-slate-900/50">
+                            <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">
+                              {cleanText(f.category, 0)}
+                            </td>
+                            <td className="py-3 px-4 font-bold text-cyan-400 text-right">
+                              {cleanText(f.amount || f.feeVal, 0)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {post.paymentMode && (
+                    <p className="text-[11px] text-slate-400 italic pt-1">
+                      Payment Mode: {cleanText(post.paymentMode, 0)}
+                    </p>
                   )}
-                </tbody>
-              </table>
+                </div>
+              )}
             </div>
-          </div>
-
-          {/* Detailed Selection Process & Preparation Strategy */}
-          <div className="space-y-4 pt-2">
-            {post.selectionProcess && (
-              <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
-                <h3 className="text-base font-extrabold text-cyan-400 flex items-center space-x-2">
-                  <GraduationCap className="w-5 h-5 text-cyan-400" />
-                  <span>
-                    {post.category === 'Results' && 'Selection Stages Completed & Upcoming Document Verification'}
-                    {post.category === 'Admit Cards' && 'Exam Scheme & Biometric Verification Protocol'}
-                    {post.category === 'Answer Key' && 'Evaluation & Objection Redressal Process'}
-                    {post.category === 'Syllabus' && 'Examination Stages & Qualifying Pattern'}
-                    {(!post.category || post.category === 'Latest Jobs') && 'Selection Process & Examination Stages'}
-                  </span>
-                </h3>
-                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
-                  <p>{cleanText(post.selectionProcess, 1500)}</p>
-                </div>
-              </div>
-            )}
-
-            {post.preparationStrategy && (
-              <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
-                <h3 className="text-base font-extrabold text-emerald-400 flex items-center space-x-2">
-                  <BookOpen className="w-5 h-5 text-emerald-400" />
-                  <span>
-                    {post.category === 'Results' && 'Next Stage Action Plan & Verification Guidelines'}
-                    {post.category === 'Admit Cards' && 'Last-Minute Revision & Exam Day Guidelines'}
-                    {post.category === 'Answer Key' && 'Score Estimation & Cutoff Analysis Strategy'}
-                    {post.category === 'Syllabus' && 'Topic-Wise Syllabus Breakdown & Recommended Strategy'}
-                    {(!post.category || post.category === 'Latest Jobs') && 'Syllabus Breakdown & Preparation Strategy'}
-                  </span>
-                </h3>
-                <div className="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
-                  <p>{cleanText(post.preparationStrategy, 1500)}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* =========================================================================
-            SECTION 4: STEP-BY-STEP GUIDE (Category-Aware Ordered List)
+            SECTION 3: AGE LIMIT, VACANCIES & SELECTION (Fact-Only)
            ========================================================================= */}
-        <section className="p-6 sm:p-8 border-b-2 border-slate-700 bg-slate-950 space-y-4">
-          <div className="text-center space-y-1">
+        {(post.ageLimit?.minAge || post.ageLimit?.maxAge || post.ageLimit?.asOnDate || vacancies.length > 0 || post.salary || post.payScale || post.selectionProcess) && (
+          <section className="p-6 sm:p-8 border-b-2 border-slate-700 bg-slate-900/40 space-y-6">
+            {(post.ageLimit?.minAge || post.ageLimit?.maxAge || post.ageLimit?.asOnDate) && (
+              <div className="space-y-3">
+                <h2 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                  <UserCheck className="w-4 h-4 text-amber-400" />
+                  <span>Age Limit</span>
+                </h2>
+                <div className="overflow-x-auto rounded-xl border border-slate-800">
+                  <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
+                    <tbody className="divide-y divide-slate-800 bg-slate-950/70">
+                      {post.ageLimit.minAge && (
+                        <tr className="hover:bg-slate-900/50">
+                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Minimum Age</td>
+                          <td className="py-3 px-4 font-bold text-white text-right">{cleanText(post.ageLimit.minAge, 0)}</td>
+                        </tr>
+                      )}
+                      {post.ageLimit.maxAge && (
+                        <tr className="hover:bg-slate-900/50">
+                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Maximum Age</td>
+                          <td className="py-3 px-4 font-bold text-white text-right">{cleanText(post.ageLimit.maxAge, 0)}</td>
+                        </tr>
+                      )}
+                      {post.ageLimit.asOnDate && (
+                        <tr className="hover:bg-slate-900/50">
+                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Age As On Date</td>
+                          <td className="py-3 px-4 font-bold text-emerald-400 text-right">{cleanText(post.ageLimit.asOnDate, 0)}</td>
+                        </tr>
+                      )}
+                      {post.ageLimit.relaxationInfo && (
+                        <tr className="hover:bg-slate-900/50">
+                          <td className="py-3 px-4 font-bold text-slate-200 border-r border-slate-800">Age Relaxation</td>
+                          <td className="py-3 px-4 text-slate-300 text-right text-xs">
+                            {cleanText(post.ageLimit.relaxationInfo, 0)}
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {vacancies.length > 0 && (
+              <div className="space-y-3">
+                <h2 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                  <Building2 className="w-4 h-4 text-pink-400" />
+                  <span>Vacancy &amp; Qualification Details</span>
+                </h2>
+                <div className="overflow-x-auto rounded-xl border border-slate-800">
+                  <table className="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
+                    <thead className="bg-slate-900 text-slate-200 font-extrabold uppercase border-b border-slate-800 text-center">
+                      <tr>
+                        <th scope="col" className="py-3 px-4 text-left border-r border-slate-800">Post Name</th>
+                        <th scope="col" className="py-3 px-4 border-r border-slate-800 w-28">Posts</th>
+                        {vacancies.some((v) => v.ageLimit) && (
+                          <th scope="col" className="py-3 px-4 border-r border-slate-800 w-28">Age Limit</th>
+                        )}
+                        <th scope="col" className="py-3 px-4 text-left">Qualification</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800 bg-slate-950/70">
+                      {vacancies.map((v, i) => (
+                        <tr key={i} className="hover:bg-slate-900/50">
+                          <td className="py-3.5 px-4 font-bold text-white border-r border-slate-800">{cleanText(v.postName, 0)}</td>
+                          <td className="py-3.5 px-4 text-center font-extrabold text-pink-400 border-r border-slate-800">{cleanText(v.totalPost || v.totalPosts, 0) || '-'}</td>
+                          {vacancies.some((row) => row.ageLimit) && (
+                            <td className="py-3.5 px-4 text-center font-bold text-emerald-400 border-r border-slate-800">{cleanText(v.ageLimit, 0) || '-'}</td>
+                          )}
+                          <td className="py-3.5 px-4 text-xs text-slate-300 leading-relaxed">{cleanText(v.eligibility, 0)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {(post.salary || post.payScale) && (
+              <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 space-y-1">
+                <h2 className="text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Salary / Pay Scale</h2>
+                <p className="text-xs sm:text-sm text-slate-300">{cleanText(post.salary || post.payScale, 0)}</p>
+              </div>
+            )}
+
+            {post.selectionProcess && (
+              <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-2">
+                <h2 className="text-base font-extrabold text-cyan-400 flex items-center space-x-2">
+                  <GraduationCap className="w-5 h-5 text-cyan-400" />
+                  <span>Selection Process</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {cleanText(post.selectionProcess, 0)}
+                </p>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* =========================================================================
+            SECTION 4: STEP-BY-STEP GUIDE (Only when real steps exist)
+           ========================================================================= */}
+        {Array.isArray(post.howToApply) && post.howToApply.length > 0 && (
+          <section className="p-6 sm:p-8 border-b-2 border-slate-700 bg-slate-950 space-y-4">
             <h2 className="text-xl sm:text-2xl font-black text-emerald-400 uppercase tracking-wide flex items-center justify-center space-x-2">
               <ListOrdered className="w-6 h-6 text-emerald-400" />
               <span>
-                {post.category === 'Results' && 'Step-by-Step Guide: How to Check Result & Scorecard'}
-                {post.category === 'Admit Cards' && 'Step-by-Step Guide: How to Download Admit Card / Hall Ticket'}
-                {post.category === 'Answer Key' && 'Step-by-Step Guide: How to Download Answer Key & Challenge Questions'}
-                {post.category === 'Syllabus' && 'Step-by-Step Guide: How to Download Official Syllabus PDF'}
-                {(!post.category || post.category === 'Latest Jobs') && 'Step-by-Step Guide: How to Apply Online'}
+                {post.category === 'Results' && 'How to Check Result'}
+                {post.category === 'Admit Cards' && 'How to Download Admit Card'}
+                {post.category === 'Answer Key' && 'How to Download Answer Key'}
+                {post.category === 'Syllabus' && 'How to Download Syllabus'}
+                {(!post.category || post.category === 'Latest Jobs') && 'How to Apply'}
               </span>
             </h2>
-            <p className="text-xs text-slate-400 max-w-2xl mx-auto">
-              Follow this verified step-by-step procedure to access official updates smoothly without errors.
-            </p>
-          </div>
-
-          <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-4">
-            <ol className="list-decimal pl-5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed marker:text-emerald-400 marker:font-black">
-              {Array.isArray(post.howToApply) && post.howToApply.length > 0 ? (
-                post.howToApply.map((step, idx) => (
-                  <li key={idx}>
-                    {cleanText(step, 400)}
-                  </li>
-                ))
-              ) : (
-                <>
-                  <li><strong>Visit Official Website:</strong> Navigate to the official portal of {org} via the verified link below.</li>
-                  <li><strong>Open Notification:</strong> Click on the active link for &ldquo;{postTitle}&rdquo;.</li>
-                  <li><strong>Enter Credentials:</strong> Provide your registered credentials (Roll No / Registration ID &amp; Password / DOB).</li>
-                  <li><strong>Review &amp; Verify:</strong> Check all details carefully on your screen.</li>
-                  <li><strong>Download &amp; Print:</strong> Save a PDF copy and print physical copies for future official verification.</li>
-                </>
-              )}
-            </ol>
-          </div>
-        </section>
+            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-7">
+              <ol className="list-decimal pl-5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed marker:text-emerald-400 marker:font-black">
+                {post.howToApply.map((step, idx) => (
+                  <li key={idx}>{cleanText(step, 0)}</li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
 
         {/* =========================================================================
             SECTION 5: USEFUL IMPORTANT DIRECT LINKS TABLE
@@ -645,19 +584,36 @@ export default async function JobDetailPage({ params }) {
             </table>
           </div>
 
-          {/* Official Source Citation & Authority Attribution */}
+          {/* Official Source Citation & Verification */}
           <div className="mt-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 space-y-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="flex items-center space-x-1.5 font-bold text-slate-200">
                 <Building2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
-                <span>Primary Source: {org} Official Gazette / Portal</span>
+                <span>
+                  Source:{' '}
+                  {getOfficialSourceUrl(post) ? (
+                    <a
+                      href={getOfficialSourceUrl(post)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cyan-400 underline hover:text-cyan-300 break-all"
+                    >
+                      {getOfficialSourceUrl(post)}
+                    </a>
+                  ) : (
+                    org
+                  )}
+                </span>
               </span>
               <span className="text-[11px] text-slate-400">
-                Data extracted and summarized from public government press releases.
+                Last verified: {isoModified || isoDate || 'N/A'} •{' '}
+                <Link href={`/contact/?report=${encodeURIComponent(post.slug)}`} className="text-amber-400 hover:underline">
+                  Report an error
+                </Link>
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 italic leading-relaxed">
-              &quot;Candidates are strongly advised to download the official notification PDF and verify all eligibility terms directly before submitting their online applications.&quot; — <em>Editorial Board Advisory</em>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              SarkariJobAlerts.com is not a government website. Always verify dates, eligibility, and fees on the official website before applying.
             </p>
           </div>
         </section>
@@ -666,6 +622,15 @@ export default async function JobDetailPage({ params }) {
             AUTHOR BIO (E-E-A-T TRUST SIGNAL)
            ========================================================================= */}
         <div className="px-6 sm:px-8">
+          <div className="my-4 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-slate-200">Free Aspirant Tools:</span>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/tools/age-calculator/" className="text-cyan-400 hover:underline">Age Calculator</Link>
+              <Link href="/tools/photo-signature-resizer/" className="text-indigo-400 hover:underline">Photo &amp; Signature Resizer</Link>
+              <Link href="/tools/eligibility-checker/" className="text-emerald-400 hover:underline">Eligibility Checker</Link>
+            </div>
+          </div>
+          <StickyAlertBar />
           <AuthorBio postTitle={postTitle} />
         </div>
 
