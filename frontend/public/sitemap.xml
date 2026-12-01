@@ -2,69 +2,183 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sarkarijobalerts.com/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>always</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/latest-jobs/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/admit-cards/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/results/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/answer-key/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/syllabus/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/about/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/contact/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/disclaimer/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/privacy-policy/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/terms-and-conditions/</loc>
-    <lastmod>2026-11-30T15:59:21.071Z</lastmod>
+    <lastmod>2026-12-01T04:41:58.328Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/fci-various-category-ii-manager-post-final-result-2021-6603/</loc>
+    <lastmod>2026-12-01T04:41:56.604Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/upsssc-combined-technical-recruitment-2016-result-pet-pst-2025/</loc>
+    <lastmod>2026-12-01T04:41:51.376Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/delhi-police-head-constable-exam-cancelled-notice-2021-2642/</loc>
+    <lastmod>2026-12-01T04:41:12.643Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/upsssc-forest-wildlife-guard-recruitment-2019-results/</loc>
+    <lastmod>2026-12-01T04:41:03.648Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/rpsc-agriculture-department-recruitment-2024-25/</loc>
+    <lastmod>2026-12-01T04:40:36.119Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/uppsc-combined-state-engineering-services-2024-assistant-engineer/</loc>
+    <lastmod>2026-12-01T04:40:11.038Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/cbse-superintendent-junior-assistant-recruitment-2025/</loc>
+    <lastmod>2026-12-01T04:38:42.276Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/bihar-btsc-insect-collector-recruitment-2025/</loc>
+    <lastmod>2026-12-01T04:37:50.151Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/mha-ib-jio-tech-recruitment/</loc>
+    <lastmod>2026-12-01T04:37:02.899Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/up-board-10th-12th-scrutiny-result-2026-declared/</loc>
+    <lastmod>2026-12-01T04:36:36.280Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/bihar-iticat-admissions-2026-seat-allotment/</loc>
+    <lastmod>2026-12-01T04:35:58.715Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/rssb-rsmssb-nhm-contractual-posts-recruitment-2025/</loc>
+    <lastmod>2026-12-01T04:35:20.128Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/mpesb-hospital-assistant-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:34:41.251Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/gims-staff-nurse-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:34:04.770Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/ncrtc-operations-maintenance-staff-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:33:21.390Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/upsc-cds-i-2027-recruitment/</loc>
+    <lastmod>2026-12-01T04:32:48.569Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/npc-technical-assistant-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:32:17.533Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/cihts-sarnath-non-teaching-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:31:55.201Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sarkarijobalerts.com/job/bpsc-aedo-recruitment-2026/</loc>
+    <lastmod>2026-12-01T04:31:14.971Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sarkarijobalerts.com/job/rpsc-librarian-recruitment-answer-key-2020-3655/</loc>
