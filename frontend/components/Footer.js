@@ -28,6 +28,21 @@ export default function Footer() {
             <p className="text-xs text-slate-400 leading-relaxed">
               We collect notifications from official government websites and verify key dates, eligibility, and official links before publishing.
             </p>
+            <div className="text-xs text-slate-400 space-y-1">
+              <p>
+                Email:{' '}
+                <a href="mailto:support@sarkarijobalerts.com" className="text-cyan-400 hover:underline">
+                  support@sarkarijobalerts.com
+                </a>
+              </p>
+              <p>
+                Phone:{' '}
+                <a href="tel:+918368398283" className="text-cyan-400 hover:underline">
+                  +91-83683-98283
+                </a>{' '}
+                • Service Fee: <strong className="text-emerald-400">₹0 (100% Free)</strong>
+              </p>
+            </div>
 
             <div className="pt-2 space-y-2.5">
               <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">

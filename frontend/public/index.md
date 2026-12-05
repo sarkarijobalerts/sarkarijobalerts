@@ -1,0 +1,63 @@
+# SarkariJobAlerts.com — Latest Govt Jobs, Admit Cards & Results
+
+> Verified notifications for Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus.
+> Contact: mailto:support@sarkarijobalerts.com | Tel: +91-83683-98283 | Cost: ₹0 (Free)
+
+## Key Sections
+- [Latest Govt Jobs](https://sarkarijobalerts.com/latest-jobs/)
+- [Admit Cards](https://sarkarijobalerts.com/admit-cards/)
+- [Sarkari Results](https://sarkarijobalerts.com/results/)
+- [Answer Keys](https://sarkarijobalerts.com/answer-key/)
+- [Syllabus](https://sarkarijobalerts.com/syllabus/)
+- [Exam Hubs](https://sarkarijobalerts.com/exams/)
+
+## Latest Govt Jobs
+- [CCL Graduate, Diploma, ITI, 10th, and 12th Apprentices Ranchi Recruitment 2026 Apply Online for 1181 Post](https://sarkarijobalerts.com/job/ccl-apprentices-ranchi-dec26/) (05/12/2026)
+- [Kerala High Court Assistant Recruitment 2026 Online Form for 59 Post](https://sarkarijobalerts.com/job/kerala-high-court-assistant-recruitment-2026/) (05/12/2026)
+- [Reserve Bank of India RBI Officers Grade A Recruitment 2026 Apply Online for 40 Post](https://sarkarijobalerts.com/job/rbi-officers-grade-a-recruitment-2026/) (05/12/2026)
+- [UP Police Sub Inspector SI & Various Post Recruitment 2026-27 Apply Online for 1668 Post](https://sarkarijobalerts.com/job/up-police-sub-inspector-dec26/) (05/12/2026)
+- [MPESB Subedar Steno, ASI Ministerial Online Form 2026 | Last Date : 08/10/2026](https://sarkarijobalerts.com/job/mpesb-subedar-steno-asi-ministerial-online-form-2026/) (04/12/2026)
+- [State Bank of India SCO Rajbhasha Adhikari Recruitment 2026 Apply Online for 21 Post](https://sarkarijobalerts.com/job/sbi-sco-rajbhasha-adhikari-recruitment-2026/) (04/12/2026)
+- [Bihar Assistant Government Examiner of Questioned Documents AGEQD Recruitment 2026 Apply Online for 06 Post](https://sarkarijobalerts.com/job/bihar-assistant-government-examiner-of-questioned-documents-ageqd/) (04/12/2026)
+- [NHPC Limited Recruitment of Trainee Engineers in Civil, Electrical and Mechanical Recruitment 2026 : Apply Online for 213 Post](https://sarkarijobalerts.com/job/nhpc-engineer-07-2026/) (04/12/2026)
+- [Bihar BPSC Assistant Engineer Online Form 2019](https://sarkarijobalerts.com/job/bihar-bpsc-assistant-engineer-online-form-2019/) (03/12/2026)
+- [UPSC Combined Medical Services CMS Recruitment 2025 Reserve List](https://sarkarijobalerts.com/job/upsc-combined-medical-services-cms-recruitment-2025-reserve-list/) (03/12/2026)
+- [Haryana HSSC Stenographer Advt No 03/2026 Various Post Recruitment 2026 Skill Test Exam Notice for 1952 Post](https://sarkarijobalerts.com/job/haryana-hssc-stenographer-advt-no-03-2026-recruitment/) (03/12/2026)
+- [IIIT Lucknow Teaching & Non Teaching Various Post Recruitment 2026 Apply Online for 51 Post](https://sarkarijobalerts.com/job/iiit-lucknow-various-post-dec26/) (03/12/2026)
+- [Bihar BPSC Associate Professors AP Recruitment 2026 Apply Online for 12 Post](https://sarkarijobalerts.com/job/bihar-bpsc-associate-professors-ap-recruitment-2026/) (03/12/2026)
+- [DSHM Medical Officer, Pharmacist & MPHW Recruitment 2026: Apply Online Form for 800 Post](https://sarkarijobalerts.com/job/dshm-medical-officer-pharmacist-mphw-recruitment-2026/) (03/12/2026)
+- [RRC Prayagraj North Central Railway Group C&D Recruitment 2026: Apply Online For 08 Post Notification Released](https://sarkarijobalerts.com/job/rrc-prayagraj-north-central-railway-group-candd-recruitment-2026/) (03/12/2026)
+
+## Latest Admit Cards
+- [RRB NTPC CEN 01/2019 DV Test Admit Card 2023](https://sarkarijobalerts.com/job/rrb-ntpc-cen-01-2019-dv-test-admit-card-2023/) (05/12/2026)
+- [Bihar Bihar Legislative Council Vidhan Parishad Recruitment 2023 : Security Guard Advt No 03/2023 Interview Letter](https://sarkarijobalerts.com/job/bihar-legislative-council-vidhan-parishad-recruitment-2023-securi/) (05/12/2026)
+- [CRPF Constable Tradesman / Technical / Pioneer Recruitment 2026 PET / PST Admit Card](https://sarkarijobalerts.com/job/crpf-constable-tradesman-technical-pioneer-admit-card-2026/) (05/12/2026)
+- [CISF ASI Paramedical Staff Recruitment 2026 : Exam Date for 24 Post](https://sarkarijobalerts.com/job/cisf-asi-paramedical-staff-recruitment-2026/) (05/12/2026)
+- [UPPSC Medical Officer, Dental Surgeon, Swastha Shiksha Adhikari, Veterinary Officer & Other Post Direct Recruitment 2025 Exam Date](https://sarkarijobalerts.com/job/uppsc-direct-recruitment-2025-exam-date/) (04/12/2026)
+- [Bank of Baroda BOB Apprentices Recruitment 2026 Admit Card for 5000 Post](https://sarkarijobalerts.com/job/bank-of-baroda-bob-apprentices-2026-admit-card/) (03/12/2026)
+- [Haryana Staff Selection Commission HSSC 10+2 Common Eligibility Test CET for Group D Exam Advt. No 05/2026 Exam Date 2026](https://sarkarijobalerts.com/job/haryana-hssc-cet-group-d-05-2026/) (03/12/2026)
+- [Supreme Court of India SCI Junior Court Assistant JCA Recruitment 2025 Typing Test Admit Card](https://sarkarijobalerts.com/job/supreme-court-sci-junior-court-assistant-jca-2025-admit-card/) (02/12/2026)
+- [RCFL Management Trainee Recruitment 2026 Admit Card for 94 Post](https://sarkarijobalerts.com/job/rcfl-management-trainee-recruitment-2026-admit-card/) (02/12/2026)
+- [HPPSC H.P. Administrative Service Combined Competitive Recruitment 2026 Admit Card for 22 Post](https://sarkarijobalerts.com/job/hppsc-hpas-admit-card-2026/) (02/12/2026)
+- [MPESB MP Hospital Assistant Recruitment 2026](https://sarkarijobalerts.com/job/mpesb-hospital-assistant-recruitment-2026/) (01/12/2026)
+- [Government Institute of Medical Sciences (GIMS) Staff Nurse Recruitment 2026](https://sarkarijobalerts.com/job/gims-staff-nurse-recruitment-2026/) (01/12/2026)
+- [NCRTC Operations & Maintenance Staff Recruitment 2026 for 90 Various Posts](https://sarkarijobalerts.com/job/ncrtc-operations-maintenance-staff-recruitment-2026/) (01/12/2026)
+- [NTA Rashtriya Military School Common Entrance Test Class 6th and Class 9th Admissions 2027 Entrance Exam Advance Exam City Details / Admit Card Notification Released](https://sarkarijobalerts.com/job/nta-rashtriya-military-school-common-entrance-test-class-6th-and-class-9th-admissions-2027-entrance-exam-advance-exam-city-details-admit-card-8088/) (30/11/2026)
+- [UPPSC Combined State / Upper Subordinate Services (PCS) Examination 2026](https://sarkarijobalerts.com/job/uppsc-pcs-2026-pre-exam-500-posts/) (30/11/2026)
+
+## Latest Results
+- [SSC CHSL 2018 Final Result 2021](https://sarkarijobalerts.com/job/ssc-chsl-2018-final-result-2021/) (05/12/2026)
+- [Railway RRB Paramedical Varoius Post Result, DV Test Admit Card 2019](https://sarkarijobalerts.com/job/railway-rrb-paramedical-varoius-post-result-dv-test-admit-card-20/) (05/12/2026)
+- [Delhi Higher Judicial Services HJS Recruitment 2024 Download Pre Result for 16 Post](https://sarkarijobalerts.com/job/delhi-higher-judicial-services-hjs-recruitment-2024/) (05/12/2026)
+- [BPSC Assistant Engineer AE Civil / Mechanical Recruitment 2024 Download Result 2025 for 118 Post](https://sarkarijobalerts.com/job/bpsc-assistant-engineer-ae-civil-mechanical-recruitment-2024/) (05/12/2026)
+- [Madhya Pradesh State Service Exam SSE MPPSC Pre Recruitment 2025 Download Result for 158 Post](https://sarkarijobalerts.com/job/mppsc-pre-2025/) (05/12/2026)
+- [UKSSSC Driver Result 2026](https://sarkarijobalerts.com/job/uksssc-driver-result-2026/) (05/12/2026)
+- [BSF Water Wing Group B & Group C Constable, HC, SI Group B & C Various Post Recruitment 2024 Result 2026](https://sarkarijobalerts.com/job/bsf-water-wing-group-b-c-result-2026/) (05/12/2026)
+- [UPSSSC Mandi Parishad Various Post Recruitment 2018 : Final Result 2024](https://sarkarijobalerts.com/job/upsssc-mandi-parishad-various-post-recruitment-2018-final-result/) (04/12/2026)
+- [RPSC FSO Recruitment Result 2020](https://sarkarijobalerts.com/job/rpsc-fso-recruitment-result-2020/) (04/12/2026)
+- [GATE 2025 Exam Result with Score Card](https://sarkarijobalerts.com/job/gate-2025-exam-result-score-card/) (04/12/2026)
+- [SSC GD Constable Recruitment 2024 Exam Date for CAPFs, NIA, SSF and Rifleman (GD) in Assam Rifles Examination 2025 Result with Marks](https://sarkarijobalerts.com/job/ssc-gd-constable-2024/) (04/12/2026)
+- [MPESB Group-5 Staff Nurse , Paramedical and Other Post Combined Recruitment Test 2024 Exam Result for 1170 Posts](https://sarkarijobalerts.com/job/mpesb-paramedical-group5-nov24/) (04/12/2026)
+- [BSEB Bihar Board Class 12th Inter Exam 2025 & 10th Matric Exam Compartment Result 2025 Download](https://sarkarijobalerts.com/job/bseb-bihar-board-class-12th-inter-exam-2025-10th-matric-exam-comp/) (04/12/2026)
+- [Rajasthan RVUNL Technician-III (ITI)/ Operator-III (ITI)/ Plant Attendant-III (ITI) Recruitment 2025 Download Final Result for 216 Post](https://sarkarijobalerts.com/job/rajasthan-rvunl-technician-iii-operator-iii-plant-attendant-iii-r/) (04/12/2026)
+- [UPSSSC UP Agriculture Technical Assistant Group C AGTA Recruitment 2024 Final Result 2026](https://sarkarijobalerts.com/job/upsssc-technical-assistant-group-c-agta-final-result-2026/) (04/12/2026)

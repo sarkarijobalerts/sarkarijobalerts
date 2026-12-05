@@ -1,5 +1,6 @@
 # Robots.txt for sarkarijobalerts.com
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Allow: /job/
 Allow: /latest-jobs/
@@ -14,6 +15,8 @@ Allow: /terms-and-conditions/
 Allow: /disclaimer/
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /index.md
+Allow: /.well-known/mcp/server-card.json
 
 # Block internal APIs and Next.js internal build assets
 Disallow: /api/

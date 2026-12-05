@@ -13,8 +13,12 @@ AcceptPathInfo On
   RewriteBase /
 
   # 1. Normalize trailing slashes on files with extensions (e.g. /llms.txt/ -> /llms.txt, /robots.txt/ -> /robots.txt)
-  RewriteRule ^(llms\.txt|llms-full\.txt|robots\.txt|sitemap\.xml|rss\.xml)/+$ https://sarkarijobalerts.com/$1 [R=301,L,NC]
-  RewriteRule ^(.*)\.(txt|xml|json|ico|png|jpg|jpeg|svg|css|js|webp)/+$ https://sarkarijobalerts.com/$1.$2 [R=301,L,NC]
+  RewriteRule ^(llms\.txt|llms-full\.txt|robots\.txt|sitemap\.xml|rss\.xml|index\.md)/+$ https://sarkarijobalerts.com/$1 [R=301,L,NC]
+  RewriteRule ^(.*)\.(txt|md|xml|json|ico|png|jpg|jpeg|svg|css|js|webp)/+$ https://sarkarijobalerts.com/$1.$2 [R=301,L,NC]
+
+  # 1b. Serve Markdown representation when an agent requests Accept: text/markdown on homepage
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ /index.md [L]
 
   # 2. Redirect /index.html to Root Domain (301 Permanent Redirect for SEO)
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/ [NC]
@@ -27,7 +31,7 @@ AcceptPathInfo On
 
   # 4. Trailing Slash Normalization for Sub-Pages & Categories (Excludes Static Files & API Routes)
   RewriteCond %{REQUEST_URI} !^/api/ [NC]
-  RewriteCond %{REQUEST_URI} !\.(txt|xml|json|ico|png|jpg|jpeg|svg|css|js|webp)$ [NC]
+  RewriteCond %{REQUEST_URI} !\.(txt|md|xml|json|ico|png|jpg|jpeg|svg|css|js|webp)$ [NC]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !(.*)/$
   RewriteRule ^(.*)$ https://sarkarijobalerts.com/$1/ [R=301,L]
@@ -94,5 +98,18 @@ ErrorDocument 404 /404.html
   Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Robots-Tag "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  Header append Vary Accept
+</IfModule>
+
+<FilesMatch "\.md$">
+  ForceType "text/markdown; charset=utf-8"
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html)?$">
+    Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\"; title=\"LLMs.txt\""
+    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown\""
+    Header add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+  </FilesMatch>
 </IfModule>
 

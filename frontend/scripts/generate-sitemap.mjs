@@ -129,6 +129,39 @@ ${subSitemaps
 
   const totalUrls = subSitemaps.reduce((s, sm) => s + sm.entries.length, 0);
   console.log(`[Sitemap Generator] Generated sitemap index + ${subSitemaps.length} sub-sitemaps (${totalUrls} total URLs)`);
+
+  // Also generate clean Markdown homepage representation (/index.md) for AI agents
+  const topList = (cat, n) =>
+    seedPosts
+      .filter((p) => p.category === cat && p.slug)
+      .slice(0, n)
+      .map((p) => `- [${p.rewrittenTitle || p.title}](${SITE_URL}/job/${p.slug}/) (${p.postDate || 'Check Post'})`)
+      .join('\n');
+
+  const indexMd = `# SarkariJobAlerts.com — Latest Govt Jobs, Admit Cards & Results
+
+> Verified notifications for Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus.
+> Contact: mailto:support@sarkarijobalerts.com | Tel: +91-83683-98283 | Cost: ₹0 (Free)
+
+## Key Sections
+- [Latest Govt Jobs](${SITE_URL}/latest-jobs/)
+- [Admit Cards](${SITE_URL}/admit-cards/)
+- [Sarkari Results](${SITE_URL}/results/)
+- [Answer Keys](${SITE_URL}/answer-key/)
+- [Syllabus](${SITE_URL}/syllabus/)
+- [Exam Hubs](${SITE_URL}/exams/)
+
+## Latest Govt Jobs
+${topList('Latest Jobs', 15)}
+
+## Latest Admit Cards
+${topList('Admit Cards', 15)}
+
+## Latest Results
+${topList('Results', 15)}
+`;
+  writeFileSync(join(publicDir, 'index.md'), indexMd, 'utf-8');
+  console.log('[Markdown Generator] Generated public/index.md');
 }
 
 generateSitemaps();

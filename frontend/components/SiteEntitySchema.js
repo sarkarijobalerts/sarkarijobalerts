@@ -19,6 +19,8 @@ export default function SiteEntitySchema() {
         image: 'https://sarkarijobalerts.com/og-banner.png',
         description: 'SarkariJobAlerts.com is an independent government job and exam alert portal that collects notifications from official websites and verifies key details before publishing.',
         foundingDate: '2024',
+        email: 'support@sarkarijobalerts.com',
+        telephone: '+91-83683-98283',
         knowsAbout: [
           'Government Jobs in India',
           'Sarkari Naukri',
@@ -77,6 +79,23 @@ export default function SiteEntitySchema() {
         name: 'SarkariJobAlerts Editorial Team',
         url: 'https://sarkarijobalerts.com/about/',
         description: 'Editorial verification team at SarkariJobAlerts.com reviewing official UPSC, SSC, Railway, Banking, and State PSC notifications.',
+      },
+      {
+        '@type': 'Service',
+        '@id': 'https://sarkarijobalerts.com/#service',
+        name: 'Government Job & Exam Alert Portal',
+        serviceType: 'Information & Career Notification Service',
+        provider: {
+          '@id': 'https://sarkarijobalerts.com/#organization',
+        },
+        areaServed: 'IN',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: 'https://sarkarijobalerts.com/',
+        },
       },
     ],
   };

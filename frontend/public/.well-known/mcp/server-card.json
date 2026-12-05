@@ -1,0 +1,41 @@
+{
+  "serverInfo": {
+    "name": "sarkarijobalerts-mcp",
+    "version": "1.0.0",
+    "title": "SarkariJobAlerts Government Jobs Portal"
+  },
+  "protocolVersion": "2025-03-26",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://sarkarijobalerts.com/llms.txt"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://sarkarijobalerts.com/llms.txt",
+      "name": "llms.txt",
+      "description": "Concise markdown index of SarkariJobAlerts.com",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://sarkarijobalerts.com/index.md",
+      "name": "homepage-markdown",
+      "description": "Markdown representation of latest government jobs, admit cards, and results",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://sarkarijobalerts.com/sitemap.xml",
+      "name": "sitemap.xml",
+      "description": "XML Sitemap Index",
+      "mimeType": "application/xml"
+    }
+  ]
+}

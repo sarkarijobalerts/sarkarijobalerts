@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import OneSignalInit from '../components/OneSignalInit';
 import SiteEntitySchema from '../components/SiteEntitySchema';
+import WebMcpTools from '../components/WebMcpTools';
 
 export const metadata = {
   metadataBase: new URL('https://sarkarijobalerts.com'),
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
       <body className="flex flex-col min-h-screen bg-slate-950 text-slate-100">
         <SiteEntitySchema />
         <OneSignalInit />
+        <WebMcpTools />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
