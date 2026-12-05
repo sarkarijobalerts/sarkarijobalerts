@@ -53,11 +53,11 @@ function toCardItem(p) {
 }
 
 export default async function HomePage() {
-  const latestJobs = seedPosts.filter((p) => p.category === 'Latest Jobs').slice(0, 50).map(toCardItem);
-  const admitCards = seedPosts.filter((p) => p.category === 'Admit Cards').slice(0, 50).map(toCardItem);
-  const results = seedPosts.filter((p) => p.category === 'Results').slice(0, 50).map(toCardItem);
-  const answerKeys = seedPosts.filter((p) => p.category === 'Answer Key').slice(0, 30).map(toCardItem);
-  const syllabus = seedPosts.filter((p) => p.category === 'Syllabus').slice(0, 30).map(toCardItem);
+  const latestJobs = seedPosts.filter((p) => p.category === 'Latest Jobs').slice(0, 20).map(toCardItem);
+  const admitCards = seedPosts.filter((p) => p.category === 'Admit Cards').slice(0, 20).map(toCardItem);
+  const results = seedPosts.filter((p) => p.category === 'Results').slice(0, 20).map(toCardItem);
+  const answerKeys = seedPosts.filter((p) => p.category === 'Answer Key').slice(0, 12).map(toCardItem);
+  const syllabus = seedPosts.filter((p) => p.category === 'Syllabus').slice(0, 12).map(toCardItem);
 
   return (
     <div className="pb-12">

@@ -76,15 +76,16 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/rss+xml" title="SarkariJobAlerts RSS Feed" href="/rss.xml" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="author" content="SarkariJobAlerts Editorial Team" />
-        <script
+        <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1815409654667822"
           crossOrigin="anonymous"
-        ></script>
+          strategy="lazyOnload"
+        />
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="C9BXfs/kiNaI3aLJ69SADg"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-LZX9S60MR4"
