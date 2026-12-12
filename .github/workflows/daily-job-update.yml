@@ -17,7 +17,7 @@ permissions:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       HOSTINGER_FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -31,11 +31,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: |
             backend/package.json
             frontend/package.json
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install Backend Dependencies
         run: |
@@ -45,7 +46,8 @@ jobs:
       - name: Install Headless Chromium for Puppeteer
         run: |
           cd backend
-          npx puppeteer browsers install chrome
+          npx puppeteer browsers install chrome --no-shell
+        continue-on-error: true
 
       - name: Install Frontend Dependencies
         run: |
@@ -87,6 +89,7 @@ jobs:
         run: |
           cd frontend
           npm run build
+        continue-on-error: false
 
       - name: Commit & Push Updated Dataset to Repository
         run: |
@@ -101,17 +104,20 @@ jobs:
             git pull --rebase --autostash origin main
             git push origin main
           fi
+        continue-on-error: true
 
       - name: Check Hostinger Deployment Credentials
         run: |
           if [ -z "$HOSTINGER_FTP_PASSWORD" ] && [ -z "$FTP_PASSWORD" ]; then
             echo "::warning title=Missing Hostinger FTP Password::HOSTINGER_FTP_PASSWORD secret is not set in GitHub repository secrets. FTPS deployment will be skipped. To enable automated Hostinger deployment from GitHub Actions, add HOSTINGER_FTP_PASSWORD to GitHub Repo Settings -> Secrets and variables -> Actions."
+            echo "SKIP_DEPLOY=true" >> $GITHUB_ENV
           else
             echo "Hostinger FTPS credentials detected. Proceeding with deployment."
+            echo "SKIP_DEPLOY=false" >> $GITHUB_ENV
           fi
 
       - name: Deploy to Hostinger via FTPS
-        if: env.HOSTINGER_FTP_PASSWORD != '' || env.FTP_PASSWORD != ''
+        if: env.SKIP_DEPLOY != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER || secrets.FTP_SERVER || 'ftp.sarkarijobalerts.com' }}
@@ -120,3 +126,5 @@ jobs:
           local-dir: ./frontend/out/
           server-dir: ${{ secrets.HOSTINGER_FTP_DIR || 'domains/sarkarijobalerts.com/public_html/' }}
           dangerous-clean-slate: false
+          protocol: ftps
+        continue-on-error: true
