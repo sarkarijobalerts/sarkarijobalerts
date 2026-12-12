@@ -17,10 +17,13 @@ permissions:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       HOSTINGER_FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: '/usr/bin/google-chrome-stable'
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -38,66 +41,59 @@ jobs:
             frontend/package.json
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Install System Dependencies (Chrome + Puppeteer deps)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            wget gnupg ca-certificates \
+            libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxrandr2 libgbm1 libasound2 libatspi2.0-0 \
+            libcups2 libxshmfence1 libxfixes3 libxcb1 libx11-6 libxext6 \
+            fonts-liberation libappindicator3-1 libasound2t64 lsb-release \
+            xdg-utils
+
+      - name: Install Google Chrome Stable
+        run: |
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+          google-chrome-stable --version
+
       - name: Install Backend Dependencies
         run: |
           cd backend
-          npm ci || npm install
-
-      - name: Install System Dependencies for Puppeteer
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2 libatspi2.0-0 libcups2 libxshmfence1
-
-      - name: Install Headless Chromium for Puppeteer
-        run: |
-          cd backend
-          npx puppeteer browsers install chrome --no-shell 2>&1 || echo "Chromium install warning (continuing)"
-        continue-on-error: true
-
-      - name: Set Puppeteer Executable Path
-        run: |
-          CHROME_PATH=$(find /home/runner -name "chrome" -type f 2>/dev/null | head -1)
-          if [ -z "$CHROME_PATH" ]; then
-            CHROME_PATH=$(find /root -name "chrome" -type f 2>/dev/null | head -1)
-          fi
-          if [ -z "$CHROME_PATH" ]; then
-            CHROME_PATH=$(which google-chrome-stable || which chromium-browser || which chromium 2>/dev/null | head -1)
-          fi
-          if [ -n "$CHROME_PATH" ]; then
-            echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> $GITHUB_ENV
-            echo "CHROME_PATH=$CHROME_PATH" >> $GITHUB_ENV
-            echo "Found Chrome at: $CHROME_PATH"
-          else
-            echo "Warning: Chrome binary not found, will use Puppeteer default"
-          fi
-
-      - name: Verify Chromium Binary
-        run: |
-          cd backend
-          node -e "
-            const puppeteer = require('puppeteer');
-            console.log('Puppeteer executablePath:', puppeteer.executablePath());
-            const fs = require('fs');
-            console.log('Binary exists:', fs.existsSync(puppeteer.executablePath()));
-            console.log('PUPPETEER_EXECUTABLE_PATH env:', process.env.PUPPETEER_EXECUTABLE_PATH);
-          "
+          npm ci --prefer-offline --no-audit 2>/dev/null || npm install --no-audit
 
       - name: Install Frontend Dependencies
         run: |
           cd frontend
-          npm ci || npm install
+          npm ci --prefer-offline --no-audit 2>/dev/null || npm install --no-audit
+
+      - name: Verify Chrome & Puppeteer Setup
+        run: |
+          cd backend
+          node -e "
+            const puppeteer = require('puppeteer');
+            const fs = require('fs');
+            const execPath = puppeteer.executablePath();
+            console.log('Puppeteer executablePath:', execPath);
+            console.log('Binary exists:', fs.existsSync(execPath));
+            console.log('CHROME env:', process.env.PUPPETEER_EXECUTABLE_PATH);
+            console.log('Chrome version:', require('child_process').execSync('google-chrome-stable --version').toString().trim());
+          "
 
       - name: Validate Required Secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
           echo "Checking required secrets..."
-          REQUIRED_SECRETS=(
-            "GEMINI_API_KEY"
-            "TELEGRAM_BOT_TOKEN"
-            "TELEGRAM_CHANNEL_ID"
-          )
           MISSING=0
-          for secret in "${REQUIRED_SECRETS[@]}"; do
-            if [ -z "${{ secrets.$secret }}" ]; then
+          for secret in GEMINI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHANNEL_ID; do
+            val="${!secret}"
+            if [ -z "$val" ]; then
               echo "::error::Missing required secret: $secret"
               MISSING=1
             else
@@ -105,7 +101,7 @@ jobs:
             fi
           done
           if [ $MISSING -eq 1 ]; then
-            echo "::error::One or more required secrets are missing. Please add them to GitHub Repository Settings > Secrets and variables > Actions"
+            echo "::error::One or more required secrets are missing. Add them to GitHub Repository Settings > Secrets and variables > Actions"
             exit 1
           fi
 
@@ -136,19 +132,30 @@ jobs:
           fi
 
       - name: Scrape New Jobs & Enrich Content
-        timeout-minutes: 50
+        timeout-minutes: 60
         run: |
           cd backend
-          node scripts/manualFullUpdate.js 2>&1 | tee scrape.log
-        continue-on-error: false
+          # Run with retries for transient network/Gemini issues
+          for i in 1 2 3; do
+            echo "=== Scrape attempt $i/3 ==="
+            if node scripts/manualFullUpdate.js 2>&1 | tee scrape.log; then
+              echo "✅ Scraping succeeded"
+              exit 0
+            fi
+            echo "⚠️ Scraping failed (attempt $i), retrying in 30s..."
+            sleep 30
+          done
+          echo "❌ All scrape attempts failed"
+          exit 1
 
       - name: Build Static Frontend & Generate Sitemap
+        timeout-minutes: 20
         run: |
           cd frontend
           npm run build
-        continue-on-error: false
 
       - name: Commit & Push Updated Dataset to Repository
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -161,12 +168,11 @@ jobs:
             git pull --rebase --autostash origin main
             git push origin main
           fi
-        continue-on-error: true
 
       - name: Check Hostinger Deployment Credentials
         run: |
           if [ -z "$HOSTINGER_FTP_PASSWORD" ] && [ -z "$FTP_PASSWORD" ]; then
-            echo "::warning title=Missing Hostinger FTP Password::HOSTINGER_FTP_PASSWORD secret is not set in GitHub repository secrets. FTPS deployment will be skipped. To enable automated Hostinger deployment from GitHub Actions, add HOSTINGER_FTP_PASSWORD to GitHub Repo Settings -> Secrets and variables -> Actions."
+            echo "::warning title=Missing Hostinger FTP Password::HOSTINGER_FTP_PASSWORD secret is not set. FTPS deployment will be skipped."
             echo "SKIP_DEPLOY=true" >> $GITHUB_ENV
           else
             echo "Hostinger FTPS credentials detected. Proceeding with deployment."
@@ -175,6 +181,7 @@ jobs:
 
       - name: Deploy to Hostinger via FTPS
         if: env.SKIP_DEPLOY != 'true'
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTINGER_FTP_SERVER || secrets.FTP_SERVER || 'ftp.sarkarijobalerts.com' }}
@@ -184,4 +191,4 @@ jobs:
           server-dir: ${{ secrets.HOSTINGER_FTP_DIR || 'domains/sarkarijobalerts.com/public_html/' }}
           dangerous-clean-slate: false
           protocol: ftps
-        continue-on-error: true
+          timeout: 120
