@@ -17,18 +17,18 @@ permissions:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       HOSTINGER_FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
-      - name: 📥 Checkout Repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: ⚙️ Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -37,22 +37,22 @@ jobs:
             backend/package.json
             frontend/package.json
 
-      - name: 📦 Install Backend Dependencies
+      - name: Install Backend Dependencies
         run: |
           cd backend
           npm ci || npm install
 
-      - name: 🌐 Install Headless Chromium for Puppeteer
+      - name: Install Headless Chromium for Puppeteer
         run: |
           cd backend
           npx puppeteer browsers install chrome
 
-      - name: 📦 Install Frontend Dependencies
+      - name: Install Frontend Dependencies
         run: |
           cd frontend
           npm ci || npm install
 
-      - name: 🔑 Configure Environment & Credentials
+      - name: Configure Environment & Credentials
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -78,17 +78,17 @@ jobs:
             echo "Google Service Account configured."
           fi
 
-      - name: 🔄 Scrape New Jobs & Enrich Content
+      - name: Scrape New Jobs & Enrich Content
         run: |
           cd backend
           node scripts/manualFullUpdate.js
 
-      - name: 🏗️ Build Static Frontend & Generate Sitemap
+      - name: Build Static Frontend & Generate Sitemap
         run: |
           cd frontend
           npm run build
 
-      - name: 💾 Commit & Push Updated Dataset to Repository
+      - name: Commit & Push Updated Dataset to Repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -102,7 +102,7 @@ jobs:
             git push origin main
           fi
 
-      - name: 🔍 Check Hostinger Deployment Credentials
+      - name: Check Hostinger Deployment Credentials
         run: |
           if [ -z "$HOSTINGER_FTP_PASSWORD" ] && [ -z "$FTP_PASSWORD" ]; then
             echo "::warning title=Missing Hostinger FTP Password::HOSTINGER_FTP_PASSWORD secret is not set in GitHub repository secrets. FTPS deployment will be skipped. To enable automated Hostinger deployment from GitHub Actions, add HOSTINGER_FTP_PASSWORD to GitHub Repo Settings -> Secrets and variables -> Actions."
@@ -110,7 +110,7 @@ jobs:
             echo "Hostinger FTPS credentials detected. Proceeding with deployment."
           fi
 
-      - name: 🚀 Deploy to Hostinger via FTPS
+      - name: Deploy to Hostinger via FTPS
         if: env.HOSTINGER_FTP_PASSWORD != '' || env.FTP_PASSWORD != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
