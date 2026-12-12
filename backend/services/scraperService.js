@@ -84,14 +84,17 @@ async function getBrowserInstance() {
   }
 
   const launchOptions = {
-    headless: true,
+    headless: 'new',
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
       '--disable-dev-shm-usage',
       '--disable-gpu',
       '--disable-blink-features=AutomationControlled',
+      '--disable-features=IsolateOrigins,site-per-process',
       '--window-size=1920,1080',
+      '--single-process',
+      '--no-zygote',
     ],
   };
 

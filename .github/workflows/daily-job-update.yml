@@ -54,6 +54,23 @@ jobs:
           npx puppeteer browsers install chrome --no-shell 2>&1 || echo "Chromium install warning (continuing)"
         continue-on-error: true
 
+      - name: Set Puppeteer Executable Path
+        run: |
+          CHROME_PATH=$(find /home/runner -name "chrome" -type f 2>/dev/null | head -1)
+          if [ -z "$CHROME_PATH" ]; then
+            CHROME_PATH=$(find /root -name "chrome" -type f 2>/dev/null | head -1)
+          fi
+          if [ -z "$CHROME_PATH" ]; then
+            CHROME_PATH=$(which google-chrome-stable || which chromium-browser || which chromium 2>/dev/null | head -1)
+          fi
+          if [ -n "$CHROME_PATH" ]; then
+            echo "PUPPETEER_EXECUTABLE_PATH=$CHROME_PATH" >> $GITHUB_ENV
+            echo "CHROME_PATH=$CHROME_PATH" >> $GITHUB_ENV
+            echo "Found Chrome at: $CHROME_PATH"
+          else
+            echo "Warning: Chrome binary not found, will use Puppeteer default"
+          fi
+
       - name: Verify Chromium Binary
         run: |
           cd backend
@@ -62,6 +79,7 @@ jobs:
             console.log('Puppeteer executablePath:', puppeteer.executablePath());
             const fs = require('fs');
             console.log('Binary exists:', fs.existsSync(puppeteer.executablePath()));
+            console.log('PUPPETEER_EXECUTABLE_PATH env:', process.env.PUPPETEER_EXECUTABLE_PATH);
           "
 
       - name: Install Frontend Dependencies
