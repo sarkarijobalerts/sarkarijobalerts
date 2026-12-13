@@ -51,7 +51,7 @@ export async function deployToHostinger() {
               id: 2,
               method: 'tools/call',
               params: {
-                name: 'execute',
+                name: 'execute-destructive',
                 arguments: {
                   operation: 'hosting_deploy',
                   params: {
@@ -77,7 +77,7 @@ export async function deployToHostinger() {
               id: 3,
               method: 'tools/call',
               params: {
-                name: 'execute',
+                name: 'execute-write',
                 arguments: {
                   operation: 'hosting_cache_clear',
                   params: {

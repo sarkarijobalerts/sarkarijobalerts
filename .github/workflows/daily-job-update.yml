@@ -47,9 +47,9 @@ jobs:
           sudo apt-get install -y \
             wget gnupg ca-certificates \
             libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 libxcomposite1 \
-            libxdamage1 libxrandr2 libgbm1 libasound2 libatspi2.0-0 \
+            libxdamage1 libxrandr2 libgbm1 libatspi2.0-0 \
             libcups2 libxshmfence1 libxfixes3 libxcb1 libx11-6 libxext6 \
-            fonts-liberation libappindicator3-1 libasound2t64 lsb-release \
+            fonts-liberation libasound2t64 lsb-release \
             xdg-utils
 
       - name: Install Google Chrome Stable
@@ -74,12 +74,9 @@ jobs:
         run: |
           cd backend
           node -e "
-            const puppeteer = require('puppeteer');
             const fs = require('fs');
-            const execPath = puppeteer.executablePath();
-            console.log('Puppeteer executablePath:', execPath);
-            console.log('Binary exists:', fs.existsSync(execPath));
             console.log('CHROME env:', process.env.PUPPETEER_EXECUTABLE_PATH);
+            console.log('Binary exists:', fs.existsSync(process.env.PUPPETEER_EXECUTABLE_PATH));
             console.log('Chrome version:', require('child_process').execSync('google-chrome-stable --version').toString().trim());
           "
 
