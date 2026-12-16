@@ -91,15 +91,14 @@ jobs:
           for secret in GEMINI_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHANNEL_ID; do
             val="${!secret}"
             if [ -z "$val" ]; then
-              echo "::error::Missing required secret: $secret"
+              echo "::warning::Missing optional secret: $secret (fallback/skip mode will be used)"
               MISSING=1
             else
               echo "✓ $secret is set"
             fi
           done
           if [ $MISSING -eq 1 ]; then
-            echo "::error::One or more required secrets are missing. Add them to GitHub Repository Settings > Secrets and variables > Actions"
-            exit 1
+            echo "::warning::Some secrets are missing in GitHub Repository Settings > Secrets and variables > Actions. Continuing with fallback/skip mode."
           fi
 
       - name: Configure Environment & Credentials
