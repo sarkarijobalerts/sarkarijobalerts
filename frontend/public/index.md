@@ -12,6 +12,7 @@
 - [Exam Hubs](https://sarkarijobalerts.com/exams/)
 
 ## Latest Govt Jobs
+- [Madhya Pradesh MPESB Group-5 Staff Nurse , Sahayak Pashu chikitsaka Kshetra Adhikari and Other Direct and Backlog Post Combined Recruitment Test](https://sarkarijobalerts.com/job/mpesb-group-5-mar23/) (20/12/2026)
 - [Delhi DSSSB Various Post Advt. No. 03/2026 Recruitment 2026 Apply Online for 1979 Post](https://sarkarijobalerts.com/job/delhi-dsssb-03-2026-recruitment/) (20/12/2026)
 - [Indian Navy 10+2 B.Tech Cadet Entry 2027 Apply Online](https://sarkarijobalerts.com/job/indian-navy-btech-cadet-entry-2027/) (20/12/2026)
 - [NIPER Hyderabad Various Post Recruitment 2026 Apply Online for 07 Post](https://sarkarijobalerts.com/job/niper-hyderabad-various-post-dec26/) (20/12/2026)
@@ -26,7 +27,6 @@
 - [Bihar State Educational Infrastructure Development Corporation Ltd. Patna (BSEIDC) Assistant Engineer (Civil), Junior Engineer (Civil) Recruitment 2026](https://sarkarijobalerts.com/job/bihar-bseidc-ae-je-dec26/) (19/12/2026)
 - [CGSSB Sub Engineer Recruitment 2026 Apply for 215 Post](https://sarkarijobalerts.com/job/cgssb-sub-engineer-recruitment-2026/) (19/12/2026)
 - [ISRO Combined Administrative Services Examination CASE Recruitment 2023 LIST OF CANDIDATES CALLED FOR DOCUMENT VERIFICATION Section Officer SO and Ass](https://sarkarijobalerts.com/job/isro-case-recruitment-2023-document-verification/) (08/12/2023)
-- [UP Police SI Confidential & ASI Clerk, Accounts Recruitment 2026 Apply Online for 151 Post](https://sarkarijobalerts.com/job/up-police-si-asi-01-2026/) (18/12/2026)
 
 ## Latest Admit Cards
 - [NABARD Development Assistant Recruitment 2026 Mains Admit Card for 162 Post](https://sarkarijobalerts.com/job/nabard-development-assistant-recruitment-2026-mains-admit-card/) (20/12/2026)
@@ -46,6 +46,11 @@
 - [Bihar Police CSBC Constable (Sipahi) Recruitment 2025 Exam Date for 19838 Post](https://sarkarijobalerts.com/job/bihar-police-csbc-constable-recruitment-2025/) (09/12/2026)
 
 ## Latest Results
+- [CRPF Singal Staff Recruitment PET/PST Results, Written Exam Admit Card 2016 Notification Released](https://sarkarijobalerts.com/job/crpf-singal-staff-recruitment-petpst-results-written-exam-admit-c/) (20/12/2026)
+- [Bihar BPSC 32nd Bihar Judicial Services Competitive Examination Civil Judge PCS J Recruitment 2023 Final Result 2024 for 155 Post Notification Released](https://sarkarijobalerts.com/job/bihar-bpsc-32nd-bihar-judicial-services-competitive-examination-c/) (20/12/2026)
+- [BPSC 67th Final Results, Mains Exam Answer Booklets 2023](https://sarkarijobalerts.com/job/bpsc-67th-final-results-mains-exam-answer-booklets-2023/) (20/12/2026)
+- [Bihar BPSC 68th Recruitment 2022 Final Result 2024 for 281 Post](https://sarkarijobalerts.com/job/bihar-bpsc-68th-recruitment-2022-final-result-2024/) (20/12/2026)
+- [LIC AAO / AE Recruitment 2025 Download AAO / Assistant Engineer Final Result 2026](https://sarkarijobalerts.com/job/lic-aao-ae-2025-result/) (20/12/2026)
 - [Uttar Pradesh Combined State Upper Subordinate PCS Pre 2017, Mains Result, Interview Schedule, Letter, Final Result with Marks 2020](https://sarkarijobalerts.com/job/uttar-pradesh-combined-state-upper-subordinate-pcs-pre-2017/) (09/05/2017)
 - [Madhya Pradesh Paryavekshak and Aganwadi Karyakarta Result 2017](https://sarkarijobalerts.com/job/madhya-pradesh-paryavekshak-and-aganwadi-karyakarta-result-2017/) (21/02/2017)
 - [Rajasthan High Court LDC Recruitment Result, Skill / Type Test Result with Marks 2017](https://sarkarijobalerts.com/job/rajasthan-high-court-ldc-recruitment-result-2017/) (22/02/2017)
@@ -56,8 +61,3 @@
 - [UPSC Civil Services Recruitment IAS Final Result 2017](https://sarkarijobalerts.com/job/upsc-civil-services-ias-final-result-2017/) (22/02/2017)
 - [The New India Assurance Assistant Recruitment Final Result 2017](https://sarkarijobalerts.com/job/the-new-india-assurance-assistant-recruitment-final-result-2017/) (06/03/2017)
 - [Central Teacher Eligibility Test CTET January 2024 Exam Result](https://sarkarijobalerts.com/job/central-teacher-eligibility-test-ctet-january-2024-exam-result/) (03/11/2023)
-- [Chhattisgarh CGPSC State Service Exam SSE 2023 Result for 242 Post](https://sarkarijobalerts.com/job/chhattisgarh-cgpsc-state-service-exam-sse-2023-result-for-242-pos/) (01/12/2023)
-- [Graduate Aptitude Test in Engineering GATE Result / Score Card 2024](https://sarkarijobalerts.com/job/gate-result-score-card-2024/) (30/08/2023)
-- [MP Vyapam Pre Agriculture Test PAT 2018 Result](https://sarkarijobalerts.com/job/mp-vyapam-pat-2018-result/) (16/03/2018)
-- [CRPF Assistant Sub Inspector ASI Steno Result, Final Result, Merit List 2018](https://sarkarijobalerts.com/job/crpf-assistant-sub-inspector-asi-steno-result-2018/) (27/03/2017)
-- [OFB Group C Various Post Recruitment Final Result 2018](https://sarkarijobalerts.com/job/ofb-group-c-various-post-recruitment-final-result-2018/) (19/06/2017)

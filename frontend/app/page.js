@@ -11,8 +11,8 @@ export const metadata = {
   },
   description: 'Sarkari Job Alerts: Verified notifications for Latest Govt Jobs, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus from official portals.',
   openGraph: {
-    title: 'Sarkari Job Alerts: Latest Govt Jobs 2026, Admit Card, Result & Answer Key',
-    description: 'Sarkari Job Alerts: Verified notifications for Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus from official portals.',
+    title: 'Sarkari Job Alerts: Latest Govt Jobs, Admit Card, Result & Answer Key',
+    description: 'Sarkari Job Alerts: Verified notifications for Latest Govt Jobs, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus from official portals.',
     url: 'https://sarkarijobalerts.com/',
     siteName: 'SarkariJobAlerts',
     images: [
@@ -20,7 +20,7 @@ export const metadata = {
         url: 'https://sarkarijobalerts.com/og-banner.png',
         width: 1200,
         height: 630,
-        alt: 'Sarkari Job Alerts 2026 – SarkariJobAlerts.com',
+        alt: 'Sarkari Job Alerts – SarkariJobAlerts.com',
       },
     ],
     locale: 'en_IN',
@@ -30,8 +30,8 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@SarkariJobAlert',
     creator: '@SarkariJobAlert',
-    title: 'Sarkari Job Alerts: Latest Govt Jobs 2026, Admit Card, Result & Answer Key',
-    description: 'Sarkari Job Alerts: Verified notifications for Latest Govt Jobs 2026, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus from official portals.',
+    title: 'Sarkari Job Alerts: Latest Govt Jobs, Admit Card, Result & Answer Key',
+    description: 'Sarkari Job Alerts: Verified notifications for Latest Govt Jobs, Admit Cards, Sarkari Results, Answer Keys, and Exam Syllabus from official portals.',
     images: ['https://sarkarijobalerts.com/og-banner.png'],
   },
   alternates: {

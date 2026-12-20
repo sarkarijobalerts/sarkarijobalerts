@@ -41,10 +41,10 @@ export default function ThreeColumnLayout({
           <span>Verified Official Govt Job &amp; Exam Alerts</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          <span className="sarkari-gradient-text">Sarkari Job Alerts</span>: Latest Govt Jobs 2026, Admit Card, Result &amp; Answer Key
+          <span className="sarkari-gradient-text">Sarkari Job Alerts</span>: Latest Govt Jobs, Admit Card, Result &amp; Answer Key
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
-          Free instant updates on the Latest Govt Jobs 2026, Sarkari Naukri Notifications, Entrance Exam Admit Cards, and Official Sarkari Result Declarations across India.
+          Free instant updates on the Latest Govt Jobs, Sarkari Naukri Notifications, Entrance Exam Admit Cards, and Official Sarkari Result Declarations across India.
         </p>
       </div>
 
