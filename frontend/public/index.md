@@ -12,6 +12,10 @@
 - [Exam Hubs](https://sarkarijobalerts.com/exams/)
 
 ## Latest Govt Jobs
+- [Delhi DSSSB Various Post Advt. No. 03/2026 Recruitment 2026 Apply Online for 1979 Post](https://sarkarijobalerts.com/job/delhi-dsssb-03-2026-recruitment/) (20/12/2026)
+- [Indian Navy 10+2 B.Tech Cadet Entry 2027 Apply Online](https://sarkarijobalerts.com/job/indian-navy-btech-cadet-entry-2027/) (20/12/2026)
+- [NIPER Hyderabad Various Post Recruitment 2026 Apply Online for 07 Post](https://sarkarijobalerts.com/job/niper-hyderabad-various-post-dec26/) (20/12/2026)
+- [IPPB Junior Associate and Assistant Manager Recruitment 2026 Online Form for 285 Post](https://sarkarijobalerts.com/job/ippb-junior-associate-and-assistant-manager-recruitment-2026/) (20/12/2026)
 - [508 Army Base Workshop Chheoki Prayagraj Recruitments 2026 Online Form](https://sarkarijobalerts.com/job/508-army-base-workshop-2026/) (20/12/2026)
 - [ECIL Various Post Recruitment 2026 Online Form for 27 Post](https://sarkarijobalerts.com/job/ecil-various-post-recruitment-2026/) (20/12/2026)
 - [NHPC National Hydroelectric Power Corporation of India Apprentice Recruitment 2026: Online Form for 136 Posts](https://sarkarijobalerts.com/job/nhpc-apprentice-dec-2026/) (20/12/2026)
@@ -23,12 +27,9 @@
 - [CGSSB Sub Engineer Recruitment 2026 Apply for 215 Post](https://sarkarijobalerts.com/job/cgssb-sub-engineer-recruitment-2026/) (19/12/2026)
 - [ISRO Combined Administrative Services Examination CASE Recruitment 2023 LIST OF CANDIDATES CALLED FOR DOCUMENT VERIFICATION Section Officer SO and Ass](https://sarkarijobalerts.com/job/isro-case-recruitment-2023-document-verification/) (08/12/2023)
 - [UP Police SI Confidential & ASI Clerk, Accounts Recruitment 2026 Apply Online for 151 Post](https://sarkarijobalerts.com/job/up-police-si-asi-01-2026/) (18/12/2026)
-- [Goa GSSC Various Post Recruitment 2026 Apply for Various 708 Post](https://sarkarijobalerts.com/job/goa-gssc-various-post-recruitment-2026/) (18/12/2026)
-- [HPRCA Clerk LDR Recruitment 2026 Apply Online for 17 Post](https://sarkarijobalerts.com/job/hprca-clerk-ldr-recruitment-2026/) (18/12/2026)
-- [Railway Recruitment Cell, Eastern Railway Apprentice Recruitments 2026 : Apply Online for 3304 Post](https://sarkarijobalerts.com/job/rrc-er-apprentice-dec26/) (17/12/2026)
-- [AVFCCL Executive Recruitment 2026 Apply Online](https://sarkarijobalerts.com/job/avfccl-executive-recruitment-2026/) (17/12/2026)
 
 ## Latest Admit Cards
+- [NABARD Development Assistant Recruitment 2026 Mains Admit Card for 162 Post](https://sarkarijobalerts.com/job/nabard-development-assistant-recruitment-2026-mains-admit-card/) (20/12/2026)
 - [Uttar Pradesh Police UPP Constable Sports Quota 2023 Download DV / Sports Trial Exam Admit Card for 546 Male / Female Post](https://sarkarijobalerts.com/job/uttar-pradesh-police-upp-constable-sports-quota-2023-admit-card/) (14/12/2023)
 - [UKPSC Uttarakhand Combined State Civil Upper Subordinate Service Exam 2025 UKPSC Mains Admit Card 2026 for 123 Post](https://sarkarijobalerts.com/job/ukpsc-uttarakhand-combined-state-civil-upper-subordinate-service/) (19/12/2026)
 - [BHU LKG, Nursery, Class 1, Class 6, Class 9 and Class 11 Admissions SET/CHS 2026 Admit Card](https://sarkarijobalerts.com/job/bhu-set-chs-admit-card-2026/) (18/12/2026)
@@ -43,7 +44,6 @@
 - [UPPSC Registrar, Assistant Architect, Reader, Professor, Inspector and Other Post Direct Recruitment 2024 Exam City 2026](https://sarkarijobalerts.com/job/uppsc-various-oct24-exam-city-2026/) (10/12/2026)
 - [UPPSC Assistant Teacher LT Grade Recruitment 2018, Form Download, DV Schedule, Form Set Download 2023](https://sarkarijobalerts.com/job/uppsc-assistant-teacher-lt-grade-recruitment-2018/) (15/03/2018)
 - [Bihar Police CSBC Constable (Sipahi) Recruitment 2025 Exam Date for 19838 Post](https://sarkarijobalerts.com/job/bihar-police-csbc-constable-recruitment-2025/) (09/12/2026)
-- [Indian Maritime University IMU Common Entrance Test CET Admissions 2026 Download Admit Card](https://sarkarijobalerts.com/job/imu-cet-admit-card-2026/) (09/12/2026)
 
 ## Latest Results
 - [Uttar Pradesh Combined State Upper Subordinate PCS Pre 2017, Mains Result, Interview Schedule, Letter, Final Result with Marks 2020](https://sarkarijobalerts.com/job/uttar-pradesh-combined-state-upper-subordinate-pcs-pre-2017/) (09/05/2017)

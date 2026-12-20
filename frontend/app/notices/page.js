@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import seedPosts from '../../lib/seedPosts.json';
+import { cleanText, formatDisplayDate } from '../../lib/seoHelpers';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 
 export const dynamic = 'force-static';
@@ -26,7 +27,8 @@ export default function NoticesPage() {
         {notices.map((item) => (
           <Link key={item.slug} href={`/job/${item.slug}/`} className="glass-card rounded-2xl p-5 border border-slate-800 hover:border-amber-500/50 transition-colors space-y-2">
             <h2 className="text-sm font-bold text-slate-200">{item.rewrittenTitle || item.title}</h2>
-            {item.postDate && <p className="text-xs text-slate-400">Date: {item.postDate}</p>}
+            {item.shortInfo && <p className="text-xs text-slate-400 line-clamp-2">{cleanText(item.shortInfo, 140)}</p>}
+            {item.postDate && <p className="text-xs text-slate-400">Date: {formatDisplayDate(item.postDate || item.publishedDate)}</p>}
           </Link>
         ))}
       </div>

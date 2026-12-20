@@ -240,11 +240,13 @@ export default async function JobDetailPage({ params }) {
             {org}
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-emerald-400 leading-tight">
-            {post.category === 'Results' && `${postTitle} – Check Result, Merit List & Cutoff Marks`}
-            {post.category === 'Admit Cards' && `${postTitle} – Download Hall Ticket, Exam City Slip & Date`}
-            {post.category === 'Answer Key' && `${postTitle} – Download Answer Key & Question Paper Solution`}
-            {post.category === 'Syllabus' && `${postTitle} – Detailed Exam Pattern, Syllabus & Marking Scheme PDF`}
-            {(!post.category || post.category === 'Latest Jobs') && `${postTitle} Recruitment 2026 – Apply Online, Eligibility, Notification PDF`}
+            {post.category === 'Results' && `${postTitle}${/result/i.test(postTitle) ? '' : ' Result'} – Merit List & Cutoff Marks`}
+            {post.category === 'Admit Cards' && `${postTitle}${/admit card|hall ticket/i.test(postTitle) ? '' : ' Admit Card'} – Download Hall Ticket & Exam City`}
+            {post.category === 'Answer Key' && `${postTitle}${/answer key/i.test(postTitle) ? '' : ' Answer Key'} – Paper Solution`}
+            {post.category === 'Syllabus' && `${postTitle}${/syllabus/i.test(postTitle) ? '' : ' Syllabus'} – Exam Pattern & PDF`}
+            {post.category === 'Notices' && `${postTitle} – Official Notice`}
+            {post.category === 'Admissions' && `${postTitle} – Admission & Counseling Details`}
+            {(!post.category || post.category === 'Latest Jobs') && `${postTitle}${/recruitment/i.test(postTitle) ? '' : ' Recruitment'} – Apply Online & Eligibility`}
           </h1>
           <p className="text-xs text-slate-400">
             {post.category === 'Results' && 'सरकारी रिजल्ट 2026: मेरिट लिस्ट, कट-ऑफ और स्कोरकार्ड देखें।'}
@@ -674,7 +676,7 @@ export default async function JobDetailPage({ params }) {
                     </div>
                     {item.postDate && (
                       <span className="text-[11px] text-indigo-400/80 mt-1 inline-block font-medium">
-                        Updated: {cleanText(item.postDate, 20)}
+                        Updated: {formatDisplayDate(item.postDate || item.publishedDate)}
                       </span>
                     )}
                   </Link>

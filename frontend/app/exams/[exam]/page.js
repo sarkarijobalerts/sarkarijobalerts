@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import seedPosts from '../../../lib/seedPosts.json';
 import { EXAM_HUBS, matchExamHub } from '../../../lib/examHubs';
+import { formatDisplayDate } from '../../../lib/seoHelpers';
 import { ArrowLeft, ExternalLink, Calendar, Award, FileText, Key, BookOpen, Briefcase } from 'lucide-react';
 
 export const dynamic = 'force-static';
@@ -75,7 +76,7 @@ export default function ExamHubPage({ params }) {
                     <Link href={`/job/${item.slug}/`} className="text-sm font-semibold text-slate-200 hover:text-cyan-400 block">
                       {item.rewrittenTitle || item.title}
                     </Link>
-                    {item.postDate && <span className="text-[11px] text-slate-400">Date: {item.postDate}</span>}
+                    {item.postDate && <span className="text-[11px] text-slate-400">Date: {formatDisplayDate(item.postDate || item.publishedDate)}</span>}
                   </li>
                 ))}
               </ul>

@@ -84,19 +84,20 @@ export function buildSeoTitle(post) {
   const postsCount = extractVacancyCount(post);
 
   const buildFromTemplates = (prefixRaw, suffixes) => {
+    const cleanPrefix = prefixRaw.replace(/\b20\d{2}\b/g, '').replace(/\s+/g, ' ').trim();
     for (const suffix of suffixes) {
-      const full = `${prefixRaw} ${suffix}`.replace(/\s+/g, ' ').trim();
+      const full = `${cleanPrefix} ${suffix}`.replace(/\s+/g, ' ').trim();
       if (full.length <= 60) return full;
     }
     for (const suffix of suffixes) {
       const avail = 60 - suffix.length - 1;
       if (avail >= 12) {
-        const trimmedPrefix = fitWordBoundary(prefixRaw, avail);
+        const trimmedPrefix = fitWordBoundary(cleanPrefix, avail);
         const full = `${trimmedPrefix} ${suffix}`.replace(/\s+/g, ' ').trim();
         if (full.length <= 60) return full;
       }
     }
-    return fitWordBoundary(`${prefixRaw} ${suffixes[suffixes.length - 1]}`, 60);
+    return fitWordBoundary(`${cleanPrefix} ${suffixes[suffixes.length - 1]}`, 60);
   };
 
   if (cat === 'Admit Cards') {
