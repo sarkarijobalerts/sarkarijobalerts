@@ -85,8 +85,16 @@ async function runManualFullUpdate() {
       const candidates = await discoverNewJobLinks(portal.url, portal.category);
       console.log(`   Found ${candidates.length} link candidates for category '${portal.category}'`);
 
-      // Filter out links already present in seedPosts.json
-      const freshCandidates = candidates.filter(item => !existingUrls.has(item.url));
+      // Filter out links already present in seedPosts.json and old 2015-2024 archive links
+      const freshCandidates = candidates.filter((item) => {
+        if (existingUrls.has(item.url)) return false;
+        const years = String(item.title || '').match(/\b(20\d{2})\b/g);
+        if (years) {
+          const lastYr = Number(years[years.length - 1]);
+          if (lastYr <= 2024) return false;
+        }
+        return true;
+      });
       console.log(`   ${freshCandidates.length} brand-new link(s) queued for processing.`);
 
       // Process top fresh items per category (limit 4 items per category for fast execution & rate limits)

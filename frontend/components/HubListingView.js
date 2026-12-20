@@ -63,6 +63,9 @@ export default function HubListingView({ activePosts = [], archivePosts = [], hu
                 <h2 className="text-sm font-bold text-slate-100 leading-snug line-clamp-2">
                   {item.rewrittenTitle || item.title}
                 </h2>
+                {item.shortInfo && (
+                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{item.shortInfo}</p>
+                )}
                 {item.organizationName && (
                   <p className="text-xs text-slate-400 flex items-center space-x-1">
                     <Building2 className="w-3.5 h-3.5 flex-shrink-0" />

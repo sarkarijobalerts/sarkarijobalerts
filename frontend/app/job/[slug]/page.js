@@ -32,6 +32,7 @@ import {
   buildSeoTitle,
   buildMetaDescription,
   parseRealIsoDate,
+  formatDisplayDate,
   passesQualityGate,
   getOfficialSourceUrl,
 } from '../../../lib/seoHelpers';
@@ -268,13 +269,13 @@ export default async function JobDetailPage({ params }) {
               <Calendar className="w-3.5 h-3.5 text-emerald-400" />
               <span>Updated:</span>
               <time dateTime={isoModified} className="text-emerald-400 font-semibold">
-                {cleanText(post.postDate || isoModified, 30)}
+                {formatDisplayDate(isoModified || post.postDate)}
               </time>
             </span>
             <span className="inline-flex items-center space-x-1.5 text-slate-400 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-full">
               <span>Published:</span>
               <time dateTime={isoDate} className="text-slate-300 font-semibold">
-                {isoDate}
+                {formatDisplayDate(isoDate)}
               </time>
             </span>
             {examHub && (
@@ -293,7 +294,7 @@ export default async function JobDetailPage({ params }) {
         <div className="w-full border-b-2 border-slate-700 bg-slate-900/60 overflow-hidden flex justify-center">
           <img
             src="/sarkari-job.jpg"
-            alt={`${postTitle} - Sarkari Job Alerts`}
+            alt={`${postTitle} – ${org} Official Notification (${formatDisplayDate(isoDate) || '2026'})`}
             width={1200}
             height={675}
             className="w-full max-h-[420px] object-cover"

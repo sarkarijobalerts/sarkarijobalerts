@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import seedPosts from '../../../lib/seedPosts.json';
 import { STATE_HUBS, matchHubPosts, splitActiveAndArchive } from '../../../lib/hubTaxonomy';
+import { cleanText, formatDisplayDate } from '../../../lib/seoHelpers';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import HubListingView from '../../../components/HubListingView';
 import CollectionPageSchema from '../../../components/CollectionPageSchema';
@@ -14,8 +15,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const hub = STATE_HUBS.find((h) => h.slug === params.slug);
   if (!hub) return { title: 'State Jobs Not Found' };
-  const title = `${hub.short} Govt Jobs 2026: Latest Sarkari Naukri & Results`.slice(0, 60);
-  const description = `Latest ${hub.name} government job notifications, admit cards, results, and answer keys for 2026. Verified links from official state recruitment boards.`.slice(0, 155);
+  const title = `${hub.short} Govt Jobs: Latest Sarkari Naukri & Results`.slice(0, 60);
+  const description = `Latest ${hub.name} government job notifications, admit cards, results, and answer keys. Verified links from official state recruitment boards.`.slice(0, 155);
   return {
     title: { absolute: title },
     description,
@@ -38,7 +39,8 @@ export default function StateHubPage({ params }) {
     title: p.title,
     rewrittenTitle: p.rewrittenTitle,
     organizationName: p.organizationName,
-    postDate: p.postDate,
+    postDate: formatDisplayDate(p.postDate || p.publishedDate),
+    shortInfo: cleanText(p.shortInfo, 150),
   });
 
   return (
@@ -56,7 +58,7 @@ export default function StateHubPage({ params }) {
         ]}
       />
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-white">{hub.name} Govt Jobs 2026</h1>
+        <h1 className="text-3xl sm:text-4xl font-black text-white">{hub.name} Govt Jobs</h1>
         <p className="text-sm text-slate-300 leading-relaxed">
           Browse {active.length} active and {archive.length} archived government job notifications, admit cards, and results for {hub.name}. All updates link directly to official state and central portals.
         </p>

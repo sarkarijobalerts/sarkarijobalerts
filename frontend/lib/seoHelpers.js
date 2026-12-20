@@ -63,7 +63,8 @@ function stripTrailingYearAndNoise(title, year) {
   return (title || '')
     .replace(/\|.*$/, '')
     .replace(/\b(Online Form|Apply Online|Notification PDF|Download|Check|Released|Out|Final|Various Post|Various Posts)\b/gi, '')
-    .replace(new RegExp(`\\b${year}\\b`, 'g'), '')
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/,\s*,+/g, ',')
     .replace(/\s+/g, ' ')
     .replace(/[,:\-–]+$/, '')
     .trim();
@@ -216,6 +217,32 @@ export function parseRealIsoDate(dateStr, fallbackYear = null) {
   }
   if (fallbackYear) return `${fallbackYear}-01-15`;
   return null;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * Format any DD/MM/YYYY or ISO date into consistent "DD MMM YYYY" (e.g. "20 Dec 2026").
+ */
+export function formatDisplayDate(dateStr) {
+  const iso = parseRealIsoDate(dateStr);
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  const mon = MONTHS[Number(m) - 1];
+  return mon ? `${Number(d)} ${mon} ${y}` : iso;
+}
+
+/**
+ * Returns true if the post is recent/active (title year >= 2025 and not an old archive).
+ */
+export function isRecentActivePost(post) {
+  if (!post || post.isExpired || post.status === 'draft') return false;
+  const titleYears = (`${post.title || ''} ${post.rewrittenTitle || ''}`).match(/\b(20\d{2})\b/g);
+  const titleYear = titleYears ? Number(titleYears[titleYears.length - 1]) : 2026;
+  if (titleYear < 2025) return false;
+  const iso = parseRealIsoDate(post.publishedDate || post.postDate);
+  if (!iso) return false;
+  return new Date(iso).getTime() >= new Date('2025-06-01T00:00:00Z').getTime();
 }
 
 export function countUsefulWords(p) {

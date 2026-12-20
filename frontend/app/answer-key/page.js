@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import seedPosts from '../../lib/seedPosts.json';
 import CollectionPageSchema from '../../components/CollectionPageSchema';
+import { cleanText, formatDisplayDate, isRecentActivePost } from '../../lib/seoHelpers';
 import { Briefcase, ArrowRight, Building2, Calendar, Tag, ArrowLeft } from 'lucide-react';
 
 export const dynamic = 'force-static';
@@ -42,17 +43,18 @@ function toCardItem(p) {
     _id: p._id,
     slug: p.slug,
     category: p.category,
-    postDate: p.postDate,
+    postDate: formatDisplayDate(p.postDate || p.publishedDate),
     title: p.title,
     rewrittenTitle: p.rewrittenTitle,
     organizationName: p.organizationName,
     organization: p.organization,
     totalVacancies: p.totalVacancies,
+    shortInfo: cleanText(p.shortInfo, 160),
   };
 }
 
 export default function AnswerKeyPage() {
-  const jobs = seedPosts.filter((p) => p.category === 'Answer Key').map(toCardItem);
+  const jobs = seedPosts.filter((p) => p.category === 'Answer Key' && isRecentActivePost(p)).map(toCardItem);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

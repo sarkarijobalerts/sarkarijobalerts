@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import seedPosts from '../../../lib/seedPosts.json';
 import { CATEGORY_HUBS, matchHubPosts, splitActiveAndArchive } from '../../../lib/hubTaxonomy';
+import { cleanText, formatDisplayDate } from '../../../lib/seoHelpers';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import HubListingView from '../../../components/HubListingView';
 import CollectionPageSchema from '../../../components/CollectionPageSchema';
@@ -14,8 +15,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const hub = CATEGORY_HUBS.find((h) => h.slug === params.slug);
   if (!hub) return { title: 'Category Not Found' };
-  const title = `${hub.name} 2026: Latest Notifications, Admit Card & Result`.slice(0, 60);
-  const description = `Latest ${hub.name} recruitment notifications, admit cards, answer keys, and results for 2026 from official portals.`.slice(0, 155);
+  const title = `${hub.name}: Latest Notifications, Admit Card & Result`.slice(0, 60);
+  const description = `Latest ${hub.name} recruitment notifications, admit cards, answer keys, and results from official portals.`.slice(0, 155);
   return {
     title: { absolute: title },
     description,
@@ -38,13 +39,14 @@ export default function CategoryHubPage({ params }) {
     title: p.title,
     rewrittenTitle: p.rewrittenTitle,
     organizationName: p.organizationName,
-    postDate: p.postDate,
+    postDate: formatDisplayDate(p.postDate || p.publishedDate),
+    shortInfo: cleanText(p.shortInfo, 150),
   });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <CollectionPageSchema
-        title={`${hub.name} 2026`}
+        title={`${hub.name}: Latest Notifications, Admit Card & Result`}
         description={`Latest ${hub.name} recruitment updates and exam alerts.`}
         url={`https://sarkarijobalerts.com/category/${hub.slug}/`}
         items={active}
@@ -56,7 +58,7 @@ export default function CategoryHubPage({ params }) {
         ]}
       />
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-white">{hub.name} 2026</h1>
+        <h1 className="text-3xl sm:text-4xl font-black text-white">{hub.name}</h1>
         <p className="text-sm text-slate-300 leading-relaxed">
           Browse {active.length} active and {archive.length} archived {hub.name} notifications, admit cards, and exam results.
         </p>

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import seedPosts from '../../../lib/seedPosts.json';
 import { QUALIFICATION_HUBS, matchHubPosts, splitActiveAndArchive } from '../../../lib/hubTaxonomy';
+import { cleanText, formatDisplayDate } from '../../../lib/seoHelpers';
 import Breadcrumbs from '../../../components/Breadcrumbs';
 import HubListingView from '../../../components/HubListingView';
 import CollectionPageSchema from '../../../components/CollectionPageSchema';
@@ -38,7 +39,8 @@ export default function QualificationHubPage({ params }) {
     title: p.title,
     rewrittenTitle: p.rewrittenTitle,
     organizationName: p.organizationName,
-    postDate: p.postDate,
+    postDate: formatDisplayDate(p.postDate || p.publishedDate),
+    shortInfo: cleanText(p.shortInfo, 150),
   });
 
   return (
