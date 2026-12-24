@@ -6,7 +6,24 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(__dirname, '../../frontend/out');
 
-export async function deployToHostinger() {
+export async function deployToHostinger(maxAttempts = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await deployOnce();
+    } catch (err) {
+      lastErr = err;
+      console.warn(`⚠️ Hostinger deploy attempt ${attempt}/${maxAttempts} failed: ${err.message}`);
+      if (attempt < maxAttempts) {
+        console.log('⏳ Retrying Hostinger deployment in 10s...');
+        await new Promise((r) => setTimeout(r, 10000));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+async function deployOnce() {
   console.log('🚀 Initiating Hostinger deployment for sarkarijobalerts.com...');
   console.log('Target directory:', outDir);
 
