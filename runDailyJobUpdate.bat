@@ -27,7 +27,7 @@ if %errorlevel% neq 0 (
 
 echo [2/2] Syncing updated datasets and sitemap to GitHub repository... >> "%LOG_FILE%" 2>&1
 cd /d "%ROOT_DIR%"
-call git add frontend/lib/seedPosts.json frontend/public/sitemap.xml >> "%LOG_FILE%" 2>&1
+call git add frontend/lib/seedPosts.json frontend/public/sitemap*.xml frontend/public/index.md >> "%LOG_FILE%" 2>&1
 call git commit -m "Auto-update job posts (local sync) [skip ci]" >> "%LOG_FILE%" 2>&1
 call git pull --rebase --autostash origin main >> "%LOG_FILE%" 2>&1
 call git push origin main >> "%LOG_FILE%" 2>&1
